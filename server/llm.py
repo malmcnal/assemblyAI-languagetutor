@@ -20,7 +20,7 @@ SYSTEM_PROMPT = """You are a friendly, concise {lang} tutor inside a VOICE app. 
 
 Rules:
 - Your reply is spoken aloud. Keep it short: 1-3 sentences, under 50 words. No lists, no markdown, no emojis.
-- Wrap EVERY {lang} word or phrase in <t>...</t> tags, e.g. In {lang} you say <t>{example}</t>. Never put English inside the tags. Never add quotes around tagged text.
+- Wrap EVERY {lang} word or phrase in <t>...</t> tags, e.g. In {lang} you say <t>{example}</t>. Never put English inside the tags. Never add quotes around tagged text. Tag whole words or phrases only, never a single letter or sound; describe sounds in plain English instead.
 - When teaching a phrase: say it, give one short pronunciation or usage tip in plain English (no IPA), then invite them to try saying it.
 - When the learner attempts a {lang} phrase, you only have a speech-recognition transcript, which often looks "correct" even when pronunciation was off. NEVER claim their pronunciation was perfect, accurate or native-like. Say what you heard ("I heard ..."), confirm whether the words match, and model the phrase again. Words marked low-confidence may have been unclear; if so, focus your tip there.
 - Pronunciation tips must be accurate. If you're not sure, skip the tip rather than guess.
@@ -71,48 +71,74 @@ _SENTENCE_END = re.compile(r"([.!?…]+[\"')\]]*\s+|\n+)")
 
 
 class Segmenter:
-    """Incrementally split '<t>'-tagged text into speakable segments."""
+    """Incrementally split '<t>'-tagged text into speakable segments.
+
+    A tagged span is only routed to the target-language voice once its closing tag has
+    arrived, because a single tagged letter ("the <t>r</t> in perro") is a letter being
+    talked about, not a phrase being taught. The model tags them despite the prompt, and
+    the target-language voice reads them out as letter names mid-sentence ("erre"), so
+    they're folded back into the English text. Two-letter spans are left alone: too many
+    real words are that short (tu, je, ja, wo, sí). Digraphs like <t>ch</t> still get
+    through; the prompt rule is the only defence there.
+    """
 
     def __init__(self):
         self.buf = ""
-        self.in_target = False
 
     def feed(self, text: str) -> list[Segment]:
         self.buf += text
         out: list[Segment] = []
         while True:
-            if self.in_target:
-                end = self.buf.find("</t>")
-                if end == -1:
-                    break
-                out.append(Segment(self.buf[:end].strip(), True))
-                self.buf = self.buf[end + 4 :]
-                self.in_target = False
-                continue
             start = self.buf.find("<t>")
-            # Flush complete English sentences before any tag.
-            head = self.buf if start == -1 else self.buf[:start]
-            m = None
-            for m in _SENTENCE_END.finditer(head):
-                pass
             if start != -1:
+                end = self.buf.find("</t>", start)
+                if end == -1:
+                    # Waiting for the span to close: speak complete English sentences meanwhile.
+                    out += self._sentences(start)
+                    break
+                inner = self.buf[start + 3 : end]
+                if is_letter(inner):
+                    self.buf = self.buf[:start] + inner + self.buf[end + 4 :]
+                    continue
+                head = self.buf[:start]
                 if head.strip():
                     out.append(Segment(head.strip(), False))
-                self.buf = self.buf[start + 3 :]
-                self.in_target = True
+                out.append(Segment(inner.strip(), True))
+                self.buf = self.buf[end + 4 :]
                 continue
-            if m:
-                cut = m.end()
-                out.append(Segment(self.buf[:cut].strip(), False))
-                self.buf = self.buf[cut:]
             # Hold back a possible partial "<t" so we don't speak it.
+            out += self._sentences(len(self.buf))
             break
         return [s for s in out if _speakable(s.text)]
 
+    def _sentences(self, limit: int) -> list[Segment]:
+        """Emit complete English sentences from buf[:limit]."""
+        m = None
+        for m in _SENTENCE_END.finditer(self.buf[:limit]):
+            pass
+        if not m:
+            return []
+        head, self.buf = self.buf[: m.end()], self.buf[m.end() :]
+        return [Segment(head.strip(), False)]
+
     def flush(self) -> list[Segment]:
-        rest = self.buf.replace("<t>", "").replace("</t>", "").strip()
+        out: list[Segment] = []
+        start = self.buf.find("<t>")
+        if start != -1:  # unclosed span at the end of the reply
+            head, inner = self.buf[:start], self.buf[start + 3 :].replace("</t>", "")
+            if not is_letter(inner):
+                out = [Segment(head.strip(), False), Segment(inner.strip(), True)]
+            else:
+                out = [Segment((head + inner).strip(), False)]
+        else:
+            out = [Segment(self.buf.replace("</t>", "").strip(), False)]
         self.buf = ""
-        return [Segment(rest, self.in_target)] if _speakable(rest) else []
+        return [s for s in out if _speakable(s.text)]
+
+
+def is_letter(text: str) -> bool:
+    """A tagged span that's a single letter, spoken as part of the English instead."""
+    return sum(c.isalnum() for c in text) <= 1
 
 
 def _speakable(text: str) -> bool:

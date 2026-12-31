@@ -151,4 +151,5 @@ What I'd do as the Applied AI Engineer on this deal:
 - No pronunciation scoring. Possible next step: compare word-level confidence and timings of the learner's attempt against the tutor's reference audio, or partner with a dedicated pronunciation-assessment model.
 - The incumbent adapter is a stub until we know the vendor and have their keys.
 - `language_detection` is display-only. It labelled *"What's the German word for, um,"* as German, so nothing in the agent branches on it.
+- No automatic reconnect. If the STT or TTS connection drops mid-session (seen once in testing, a network reset that took both down), the learner gets an error message and restarts the session; the server no longer crashes the browser connection. Production would reconnect STT with the same prompt/keyterms and reopen TTS transparently.
 - Single-process server, no auth. A production version would mint temporary tokens per session and add per-tenant region routing.

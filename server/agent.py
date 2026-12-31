@@ -24,6 +24,7 @@ class TutorSession:
         self.stt: Optional[SttStream] = None
         self.tts_en: Optional[TtsSession] = None
         self.tts_target: Optional[TtsSession] = None
+        self.tts_failed = False
         self.reply_task: Optional[asyncio.Task] = None
         self.keepalive_task: Optional[asyncio.Task] = None
         # Continuation handling: if the learner keeps talking before the tutor has really
@@ -63,6 +64,7 @@ class TutorSession:
         self.tts_en = TtsSession(config.TUTOR_VOICE_EN or voice, "english")
         self.tts_target = TtsSession(voice, tts_lang)
         await asyncio.gather(self.tts_en.connect(), self.tts_target.connect())
+        self.tts_failed = False
 
     async def audio(self, pcm: bytes):
         if self.stt:
@@ -201,6 +203,11 @@ class TutorSession:
                 try:
                     async for chunk in session.speak(seg.text):
                         buf.put_nowait(chunk)
+                except Exception as e:
+                    # e.g. the TTS socket dropped: tell the learner once, end this reply cleanly.
+                    if not self.tts_failed:
+                        self.tts_failed = True
+                        await self.send({"type": "error", "text": f"TTS error: {e!r}"})
                 finally:
                     buf.put_nowait(None)
 
@@ -261,7 +268,9 @@ class TutorSession:
         attempt at it. Adding taught phrases as keyterms and the reply as agent_context
         is the single biggest accuracy lever for this use case, and it's free.
         """
-        taught = [p.strip() for p in re.findall(r"<t>(.*?)</t>", raw_reply) if 0 < len(p.strip()) <= 50]
+        # Skip 1-2 letter spans ("r", "ch", "tu"): as keyterms they'd bias STT toward
+        # fragments, and the docs advise against short common words.
+        taught = [p.strip() for p in re.findall(r"<t>(.*?)</t>", raw_reply) if 2 < len(p.strip()) <= 50]
         for p in taught:
             if p not in self.keyterms:
                 self.keyterms.append(p)

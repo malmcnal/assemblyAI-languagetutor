@@ -75,6 +75,7 @@ class SttStream:
         self._audio_ms = 0.0
         self._clock: list[tuple[float, float]] = []
         self.closed = asyncio.Event()
+        self._ended_cleanly = False  # Termination received, or the server sent an Error
 
     async def connect(self):
         url = f"{config.STT_URL}?{urlencode(self.opts.query())}"
@@ -88,7 +89,7 @@ class SttStream:
             return
         self._audio_ms += len(pcm) / 32.0  # 16 kHz * 2 bytes = 32 bytes per ms
         self._clock.append((self._audio_ms, time.perf_counter()))
-        await self.ws.send(pcm)
+        await self._send(pcm)
 
     def wall_time_of(self, audio_ms: float) -> Optional[float]:
         """Wall-clock time at which the audio at `audio_ms` was sent upstream."""
@@ -100,12 +101,21 @@ class SttStream:
         return wall - (sent_ms - audio_ms) / 1000.0
 
     async def update(self, **fields):
-        if self.ws:
-            await self.ws.send(json.dumps({"type": "UpdateConfiguration", **fields}))
+        await self._send(json.dumps({"type": "UpdateConfiguration", **fields}))
 
     async def force_endpoint(self):
-        if self.ws:
-            await self.ws.send(json.dumps({"type": "ForceEndpoint"}))
+        await self._send(json.dumps({"type": "ForceEndpoint"}))
+
+    async def _send(self, frame):
+        # Once the session has ended (error, 3-hour cap, network drop) sends are dropped
+        # rather than raised: _read has already reported why, and raising here would take
+        # down the browser's connection with an unhandled exception instead.
+        if not self.ws or self.closed.is_set():
+            return
+        try:
+            await self.ws.send(frame)
+        except websockets.ConnectionClosed:
+            pass
 
     async def close(self):
         if not self.ws:
@@ -122,6 +132,8 @@ class SttStream:
         try:
             async for raw in self.ws:
                 msg = json.loads(raw)
+                if msg.get("type") in ("Termination", "Error"):
+                    self._ended_cleanly = True
                 if msg.get("type") == "Begin":
                     self.begin = msg
                     got = msg.get("configuration", {}).get("model")
@@ -130,7 +142,11 @@ class SttStream:
                         msg = {**msg, "warning": f"requested {config.STT_MODEL}, got {got}"}
                 msg["_recv"] = time.perf_counter()
                 await self.on_event(msg)
-        except websockets.ConnectionClosed:
-            pass
+        except websockets.ConnectionClosed as e:
+            if not self._ended_cleanly:
+                # Closed without an Error message first (e.g. network drop): surface it.
+                code = e.rcvd.code if e.rcvd else None
+                reason = (e.rcvd.reason if e.rcvd else "") or "no close frame"
+                await self.on_event({"type": "Error", "error_code": code, "error": f"STT connection closed: {reason}"})
         finally:
             self.closed.set()
