@@ -2,7 +2,7 @@
 // Server protocol (JSON text frames; mic audio goes up as binary frames):
 //   up:   {type:"start"}  | binary PCM16 16kHz | {type:"stop"}
 //   down: {type:"partial", text}
-//         {type:"user_turn", text}
+//         {type:"user_turn", text, merged}
 //         {type:"agent_delta", text} / {type:"agent_done", text}
 //         {type:"audio", sample_rate, data}   (base64 PCM16 mono)
 //         {type:"metrics", eot_ms, llm_ms, tts_ms, total_ms}
@@ -66,6 +66,14 @@ function onServerMessage(ev) {
       break;
     case "user_turn":
       $("partial").textContent = "";
+      if (msg.merged) {
+        // Agent treated this as a continuation of the previous turn: collapse the
+        // fragment bubble and the tutor's abandoned reply into one question.
+        const chat = $("chat");
+        while (chat.lastChild && chat.lastChild.classList.contains("agent")) chat.lastChild.remove();
+        if (chat.lastChild && chat.lastChild.classList.contains("user")) chat.lastChild.remove();
+        log("continuation merged into previous turn");
+      }
       addMsg("user", msg.text);
       agentEl = null;
       break;

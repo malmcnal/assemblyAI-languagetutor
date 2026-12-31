@@ -1,4 +1,4 @@
-"""One voice conversation: STT -> LLM -> TTS, with barge-in and latency metrics."""
+"""One tutoring conversation: STT -> LLM -> TTS, with barge-in and metrics."""
 import asyncio
 import json
 import re
@@ -9,8 +9,10 @@ from . import config
 from .llm import Segmenter, stream_tokens, system_prompt
 from .stt import SttOptions, SttStream
 from .tts import TtsSession
+from .turns import looks_incomplete
 
 Send = Callable[[dict], Awaitable[None]]
+LOW_CONFIDENCE = 0.6
 
 
 class TutorSession:
@@ -21,6 +23,14 @@ class TutorSession:
         self.tts: Optional[TtsSession] = None
         self.reply_task: Optional[asyncio.Task] = None
         self.keepalive_task: Optional[asyncio.Task] = None
+        # Continuation handling: if the learner keeps talking before the tutor has really
+        # started answering, treat it as one question rather than two.
+        self.last_turn: Optional[dict] = None
+        self.merge_from: Optional[dict] = None
+        self.reply_audio_s = 0.0
+        # Hold: a final turn that looks unfinished ("How do I say...") waits briefly for more.
+        self.held: Optional[dict] = None
+        self.hold_task: Optional[asyncio.Task] = None
 
     # ---- lifecycle -------------------------------------------------------------
     async def start(self):
@@ -46,7 +56,7 @@ class TutorSession:
             await self.tts.close()
 
     async def _keepalive(self):
-        # TTS sessions close after 2 min idle; a conversation has long quiet stretches.
+        # TTS sessions close after 2 min idle; a tutoring session has long quiet stretches.
         while True:
             await asyncio.sleep(60)
             try:
@@ -68,8 +78,10 @@ class TutorSession:
         text = msg.get("transcript", "")
         if not msg.get("end_of_turn"):
             await self.send({"type": "partial", "text": text})
+            if self.held and self.hold_task and text.strip():
+                self.hold_task.cancel()  # learner is still going; wait for their final
             if self._replying() and self._is_real_interruption(text):
-                await self._interrupt()
+                await self._interrupt(allow_merge=True)
                 await self.send({"type": "barge_in"})
             return
         if not msg.get("turn_is_formatted"):
@@ -80,19 +92,57 @@ class TutorSession:
         words = msg.get("words", [])
         speech_end = self.stt.wall_time_of(words[-1]["end"]) if words else None
         eot_ms = (msg["_recv"] - speech_end) * 1000 if speech_end else None
-        await self._interrupt()
-        await self.send({"type": "user_turn", "text": text})
-        self.reply_task = asyncio.create_task(self._reply(text, msg["_recv"], speech_end, eot_ms))
+        await self._interrupt(allow_merge=True)
+        merged = False
+        if self.held:
+            prev, self.held = self.held, None
+            if self.hold_task:
+                self.hold_task.cancel()
+            text = f"{prev['text'].rstrip()} {text}"
+            words = prev["words"] + words
+            merged = True
+            self.merge_from = None
+            await self.log("held turn completed by continuation")
+        elif self.merge_from:
+            # STT ended the turn on a thinking pause ("How do I say... um... I'm lost?").
+            # The tutor hadn't meaningfully answered yet, so answer the whole question once.
+            prev, self.merge_from = self.merge_from, None
+            text = f"{prev['text'].rstrip()} {text}"
+            words = prev["words"] + words
+            while self.history and self.history[-1]["role"] == "assistant":
+                self.history.pop()
+            if self.history and self.history[-1]["role"] == "user":
+                self.history.pop()
+            merged = True
+            await self.log("merged continuation into previous turn")
+        await self.send({"type": "user_turn", "text": text, "merged": merged})
+        self.last_turn = {"text": text, "words": words}
+        if looks_incomplete(text):
+            self.held = {"text": text, "words": words, "args": (msg["_recv"], speech_end, eot_ms)}
+            self.hold_task = asyncio.create_task(self._release_hold())
+            await self.log(f"holding up to {config.HOLD_S:.0f}s: turn looks unfinished")
+            return
+        self.reply_task = asyncio.create_task(self._reply(text, words, msg["_recv"], speech_end, eot_ms))
+
+    async def _release_hold(self):
+        await asyncio.sleep(config.HOLD_S)
+        h, self.held = self.held, None
+        if h:
+            self.reply_task = asyncio.create_task(self._reply(h["text"], h["words"], *h["args"]))
 
     def _replying(self) -> bool:
         return self.reply_task is not None and not self.reply_task.done()
 
     @staticmethod
     def _is_real_interruption(text: str) -> bool:
-        return len(re.findall(r"[\wÀ-ÿ'-]+", text)) >= config.BARGE_IN_MIN_WORDS
+        words = [w for w in re.findall(r"[\wÀ-ÿ'-]+", text.lower())]
+        meaningful = [w for w in words if w not in config.BACKCHANNELS]
+        return len(meaningful) >= config.BARGE_IN_MIN_WORDS
 
-    async def _interrupt(self):
+    async def _interrupt(self, allow_merge: bool = False):
         if self._replying():
+            if allow_merge and self.last_turn and self.reply_audio_s < config.CONTINUATION_MAX_AUDIO_S:
+                self.merge_from = self.last_turn
             self.reply_task.cancel()
             try:
                 await self.reply_task
@@ -102,11 +152,14 @@ class TutorSession:
             await self.tts.cancel()
 
     # ---- reply pipeline ------------------------------------------------------------
-    async def _reply(self, text, turn_recv, speech_end, eot_ms):
-        self.history.append({"role": "user", "content": text})
+    async def _reply(self, text, words, turn_recv, speech_end, eot_ms):
+        unclear = [f"{w['text']} ({w['confidence']:.2f})" for w in words if w.get("confidence", 1) < LOW_CONFIDENCE]
+        user_content = text + (f"\n[speech recognition low-confidence words: {', '.join(unclear)}]" if unclear else "")
+        self.history.append({"role": "user", "content": user_content})
         messages = [{"role": "system", "content": system_prompt()}] + self.history[-12:]
 
         t_first_token = t_first_audio = None
+        self.reply_audio_s = 0.0
         segmenter = Segmenter()
         raw_reply = ""
         # Sentences are queued for TTS as soon as they're complete, so the first one is
@@ -125,6 +178,7 @@ class TutorSession:
                         t_first_audio = time.perf_counter()
                         await self._metrics(speech_end, turn_recv, t_first_token, t_first_audio, eot_ms)
                     await self.send({"type": "audio", "sample_rate": config.TTS_SAMPLE_RATE, "data": chunk})
+                    self.reply_audio_s += len(chunk) * 3 / 4 / 2 / config.TTS_SAMPLE_RATE
 
         forwarder = asyncio.create_task(forward())
         try:
@@ -140,7 +194,7 @@ class TutorSession:
             await forwarder
         except asyncio.CancelledError:
             forwarder.cancel()
-            raw_reply += " [interrupted by user]"
+            raw_reply += " [interrupted by learner]"
             raise
         except Exception as e:
             forwarder.cancel()

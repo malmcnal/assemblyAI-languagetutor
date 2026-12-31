@@ -16,10 +16,25 @@ LLM_MODEL = os.environ.get("LLM_MODEL", "gemma-4-31b")
 TTS_VOICE = os.environ.get("TTS_VOICE", "aai-montgomery")
 TTS_SAMPLE_RATE = 24000
 
-# Turn detection: start from the balanced preset (unset = use the preset's silences).
-STT_MODE = os.environ.get("STT_MODE", "balanced")
+# Turn detection. Learners pause mid-sentence while they search for a word
+# ("How do I say... um... 'umbrella'?"). The obvious fix is a longer max_turn_silence, but
+# that makes every ordinary question wait for the longer ceiling too. Instead we keep STT
+# fast and handle pauses one layer up, in the agent (agent.py):
+#  - HOLD: if a final turn looks unfinished ("How do I say...", "word for, um,"), wait up to
+#    HOLD_S for the learner to continue instead of answering a half-question (server/turns.py).
+#  - MERGE: if the learner resumes before the tutor has said much, cancel and answer the
+#    combined question.
+# With pauses handled there, the fastest preset (min_latency, max 640 ms) is affordable.
+STT_MODE = os.environ.get("STT_MODE", "min_latency")
+# Unset = use the mode's preset (min_latency: 128 / 640 ms).
 MIN_TURN_SILENCE_MS = int(os.environ["MIN_TURN_SILENCE_MS"]) if os.environ.get("MIN_TURN_SILENCE_MS") else None
 MAX_TURN_SILENCE_MS = int(os.environ["MAX_TURN_SILENCE_MS"]) if os.environ.get("MAX_TURN_SILENCE_MS") else None
+HOLD_S = float(os.environ.get("HOLD_S", "4"))
+# Merge a new turn into the previous one if the tutor had spoken less than this much
+# of its reply when the learner resumed talking.
+CONTINUATION_MAX_AUDIO_S = float(os.environ.get("CONTINUATION_MAX_AUDIO_S", "1.5"))
 
-# Barge-in: a partial transcript with at least this many words stops the agent mid-reply.
+# Barge-in filter (from AssemblyAI's voice-agent guide): don't let "mhm"/"okay"
+# interrupt the tutor mid-sentence.
+BACKCHANNELS = {"mhm", "mm", "hmm", "uh", "um", "uh-huh", "yeah", "yes", "okay", "ok", "right", "sure", "si", "sí", "oui", "ja"}
 BARGE_IN_MIN_WORDS = 2
