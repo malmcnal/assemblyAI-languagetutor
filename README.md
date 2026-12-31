@@ -128,6 +128,10 @@ The LLM is the largest slice, and it had one 4.8 s outlier. Only `gemma-4-31b` w
 
 **What the results don't show.** Repeat-back cases hit 100% under every config, so the synthetic audio is too easy to separate them: a ceiling, not a perfect model. Real learner audio is the only way to get real numbers. Also, an early run reported baseline at 47%. That turned out to be rate-limit errors returning empty transcripts. The harness now retries those and lists every miss with its transcript, so a number can always be traced back to audio.
 
+**The 0/6 doesn't hold on a rerun.** Re-running the six pause cases on the live config a day later (`eval/results/rerun_pause_20261231.md`) gave **1/6** noticeable splits, not 0/6. In `pause-de-01` the STT heard *"What's the German word for, um,"* as *"What's the German word for red?"*, so the turn looked finished and the hold rule never fired. Same audio, a different transcript, and a regex that keys on the transcript's wording breaks. That's the overfitting warned about in decision 8, now with a concrete case. It's also why one run of six cases isn't a result: in the customer evaluation I'd report each number with its spread across repeated runs, and replace the rule with a classifier that doesn't depend on exact wording.
+
+A live mic test points the same way: on a real voice the hold fired on most turns that contained a pause, far more than on the synthetic audio, and it caught every one in that session. Real learner audio will exercise this path much harder than TTS voices do.
+
 ## Winning the technical evaluation
 
 What I'd do as the Applied AI Engineer on this deal:

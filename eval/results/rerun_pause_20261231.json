@@ -1,0 +1,219 @@
+{
+  "stt_model": "assemblyai-stt-3-7-realtime-agent",
+  "summary": {
+    "min_latency": {
+      "n": 6,
+      "term_acc_strict": 1.0,
+      "term_acc_lenient": 1.0,
+      "false_split_rate": 1.0,
+      "visible_split_rate": 0.6666666666666666,
+      "visible_with_hold_rate": 0.16666666666666666,
+      "false_holds": 0,
+      "eot_p50": null,
+      "eot_p95": null,
+      "wer": 0.046296296296296294,
+      "errors": 0
+    }
+  },
+  "by_category": {
+    "min_latency": {
+      "thinking_pause": {
+        "n": 6,
+        "term_acc_strict": 1.0,
+        "term_acc_lenient": 1.0,
+        "false_split_rate": 1.0,
+        "visible_split_rate": 0.6666666666666666,
+        "visible_with_hold_rate": 0.16666666666666666,
+        "false_holds": 0,
+        "eot_p50": null,
+        "eot_p95": null,
+        "wer": 0.046296296296296294,
+        "errors": 0
+      }
+    }
+  },
+  "rows": {
+    "min_latency": [
+      {
+        "id": "pause-es-01",
+        "category": "thinking_pause",
+        "lang": "es",
+        "reference": "How do I say I'm allergic to peanuts in Spanish?",
+        "hypothesis": "How do I say... I'm allergic to peanuts in Spanish.",
+        "turns": [
+          "How do I say...",
+          "I'm allergic to peanuts in Spanish."
+        ],
+        "languages": [
+          "en",
+          "en"
+        ],
+        "n_turns": 2,
+        "false_split": true,
+        "visible_split": true,
+        "visible_split_with_hold": false,
+        "false_hold": false,
+        "final_recv_ms": [
+          1407,
+          5234
+        ],
+        "term_acc_strict": 1.0,
+        "term_acc_lenient": 1.0,
+        "eot_ms": 853.9403670001775,
+        "wer": 0.0,
+        "model": "assemblyai-stt-3-7-realtime-agent",
+        "error": null
+      },
+      {
+        "id": "pause-de-01",
+        "category": "thinking_pause",
+        "lang": "de",
+        "reference": "What's the German word for umbrella?",
+        "hypothesis": "What's the German word for red? Umbrella?",
+        "turns": [
+          "What's the German word for red?",
+          "Umbrella?"
+        ],
+        "languages": [
+          "en",
+          "en"
+        ],
+        "n_turns": 2,
+        "false_split": true,
+        "visible_split": true,
+        "visible_split_with_hold": true,
+        "false_hold": false,
+        "final_recv_ms": [
+          2321,
+          5010
+        ],
+        "term_acc_strict": 1.0,
+        "term_acc_lenient": 1.0,
+        "eot_ms": 340.0831280014245,
+        "wer": 0.16666666666666666,
+        "model": "assemblyai-stt-3-7-realtime-agent",
+        "error": null
+      },
+      {
+        "id": "pause-fr-01",
+        "category": "thinking_pause",
+        "lang": "fr",
+        "reference": "Is it le or la for the word voiture?",
+        "hypothesis": "Is it les or la? For the word voiture?",
+        "turns": [
+          "Is it les or la?",
+          "For the word voiture?"
+        ],
+        "languages": [
+          "fr",
+          "fr"
+        ],
+        "n_turns": 2,
+        "false_split": true,
+        "visible_split": false,
+        "visible_split_with_hold": false,
+        "false_hold": false,
+        "final_recv_ms": [
+          2608,
+          5108
+        ],
+        "term_acc_strict": 1.0,
+        "term_acc_lenient": 1.0,
+        "eot_ms": 318.4489240011317,
+        "wer": 0.1111111111111111,
+        "model": "assemblyai-stt-3-7-realtime-agent",
+        "error": null
+      },
+      {
+        "id": "pause-it-01",
+        "category": "thinking_pause",
+        "lang": "it",
+        "reference": "Can you tell me how to say um I'm lost in Italian?",
+        "hypothesis": "Can you tell me how to say, um, I'm lost in Italian.",
+        "turns": [
+          "Can you tell me how to say, um,",
+          "I'm lost in Italian."
+        ],
+        "languages": [
+          "en",
+          "en"
+        ],
+        "n_turns": 2,
+        "false_split": true,
+        "visible_split": false,
+        "visible_split_with_hold": false,
+        "false_hold": false,
+        "final_recv_ms": [
+          2536,
+          5643
+        ],
+        "term_acc_strict": 1.0,
+        "term_acc_lenient": 1.0,
+        "eot_ms": 843.2905439913156,
+        "wer": 0.0,
+        "model": "assemblyai-stt-3-7-realtime-agent",
+        "error": null
+      },
+      {
+        "id": "pause-es-02",
+        "category": "thinking_pause",
+        "lang": "es",
+        "reference": "How do you say my suitcase is lost in Spanish?",
+        "hypothesis": "How do you say... My suitcase is lost in Spanish.",
+        "turns": [
+          "How do you say...",
+          "My suitcase is lost in Spanish."
+        ],
+        "languages": [
+          "en",
+          "en"
+        ],
+        "n_turns": 2,
+        "false_split": true,
+        "visible_split": true,
+        "visible_split_with_hold": false,
+        "false_hold": false,
+        "final_recv_ms": [
+          1302,
+          6725
+        ],
+        "term_acc_strict": 1.0,
+        "term_acc_lenient": 1.0,
+        "eot_ms": 784.9595219959156,
+        "wer": 0.0,
+        "model": "assemblyai-stt-3-7-realtime-agent",
+        "error": null
+      },
+      {
+        "id": "pause-de-02",
+        "category": "thinking_pause",
+        "lang": "de",
+        "reference": "What's the German word for, um, receipt?",
+        "hypothesis": "What's the German word for, um, Receipt?",
+        "turns": [
+          "What's the German word for, um,",
+          "Receipt?"
+        ],
+        "languages": [
+          "en",
+          "en"
+        ],
+        "n_turns": 2,
+        "false_split": true,
+        "visible_split": true,
+        "visible_split_with_hold": false,
+        "false_hold": false,
+        "final_recv_ms": [
+          3726,
+          8039
+        ],
+        "term_acc_strict": 1.0,
+        "term_acc_lenient": 1.0,
+        "eot_ms": 429.2821639974136,
+        "wer": 0.0,
+        "model": "assemblyai-stt-3-7-realtime-agent",
+        "error": null
+      }
+    ]
+  }
+}
