@@ -1,17 +1,19 @@
 # Phrasebook: a voice language tutor on AssemblyAI
 
-A reference voice agent for a language-learning customer evaluating a switch to AssemblyAI. Learners ask *"how do I say X in Spanish?"*; the tutor answers out loud, teaches them how to say it, and listens to them try it.
+A reference voice agent for a language-learning customer evaluating a switch to AssemblyAI. Learners ask *"how do I say X in Spanish?"*; the tutor answers out loud, pronounces the phrase in a native voice, and listens to them try it.
 
-> **Build status: piece 2 of 3, tutoring behaviour** (on top of piece 1, a working conversation). Next: language handling.
+> **Build status: pieces 1-3 done** (working conversation → tutoring behaviour → language handling). Next: the evaluation harness.
 
 ```
 Browser mic ──PCM16 16kHz──▶ FastAPI ──▶ AssemblyAI Streaming STT (assemblyai-stt-3-7-realtime-agent)
    ▲                            │              │ Turn (end_of_turn)
    │                            │              ▼
-   │                            │        LLM Gateway (gemma-4-31b, streamed)
-   │                            │              │ split into sentences as they stream
-   │                            │              ▼
-   └──── PCM 24kHz ◀────────────┴──────── Streaming TTS session (aai-montgomery)
+   │                            │        LLM Gateway (gemma-4-31b, streamed)  
+   │                            │              │ "In Spanish you say <t>¿Dónde está…?</t> …"
+   │                            │              ▼  split by language
+   │                            │     ┌── English segments ──▶ TTS session (language=english)
+   └──── PCM 24kHz ◀────────────┴─────┴── <t> segments ─────▶ TTS session (language=spanish)
+                                         taught phrases ──▶ STT keyterms + agent_context (next turn)
 ```
 
 Every model call (STT, LLM, TTS) is AssemblyAI, with one API key. The three products are called directly rather than through the Voice Agent API, so each stage can be measured and tuned on its own.
@@ -24,18 +26,18 @@ cp .env.example .env   # add ASSEMBLYAI_API_KEY
 .venv/bin/uvicorn server.app:app --port 8000
 ```
 
-Open http://localhost:8000 and click **Start talking**. Use headphones: the browser's echo cancellation helps, but speaker bleed into the mic will trigger barge-in.
+Open http://localhost:8000, pick a language, click **Start talking**. Use headphones: the browser's echo cancellation helps, but speaker bleed into the mic will trigger barge-in.
 
 ## Code map
 
 | Path | What |
 |---|---|
 | `server/app.py` | FastAPI: serves the client, one browser WebSocket per conversation. The API key never leaves the server. |
-| `server/agent.py` | One conversation: turn handling (hold + merge), barge-in, reply pipeline, latency metrics |
-| `server/stt.py` | Streaming STT v3 client + its config |
-| `server/llm.py` | LLM Gateway streaming, tutor prompt, sentence segmenter |
+| `server/agent.py` | One conversation: turn handling (hold + merge), barge-in, reply pipeline, latency metrics, context feedback into STT |
+| `server/stt.py` | Streaming STT v3 client + the STT config (prompt, turn silence, language handling) |
+| `server/llm.py` | LLM Gateway streaming, tutor prompt, and the `<t>` segmenter that splits replies by language |
 | `server/turns.py` | "Does this final turn look unfinished?" rule used to hold turns |
-| `server/tts.py` | Streaming TTS session, cancel for barge-in |
+| `server/tts.py` | Streaming TTS session (one per spoken language), cancel for barge-in |
 | `server/config.py` | Every tunable in one place |
 | `static/` | Browser client: AudioWorklet mic capture → 16 kHz PCM, playback, live latency panel |
 | `AGENTS.md`, `.mcp.json` | AssemblyAI's coding-agent instructions and docs MCP server, for anyone extending this with an AI coding agent |
@@ -64,3 +66,13 @@ Open http://localhost:8000 and click **Start talking**. Use headphones: the brow
 - With pauses handled there, STT can run on the fastest preset, `min_latency` (640 ms silence ceiling vs 1280 ms for `balanced`).
 
 The hold rule is hand-written, so it's only as good as the phrasings it anticipates. On real audio I'd replace it with a small classifier or a cheap LLM check, and track false holds alongside false splits.
+
+## Language handling
+
+**9. Native pronunciation by routing TTS by language.** The LLM wraps every target-language span in `<t>…</t>`. A streaming segmenter sends English to an English TTS session and tagged spans to a target-language session (TTS language is fixed per session, and the API doesn't auto-detect). Both use the target language's native voice, so it sounds like one bilingual tutor. Segments start synthesizing as soon as they're parsed, so the Spanish phrase is ready while the English lead-in is still playing.
+
+**10. No `language_codes`. Native code-switching plus a descriptive prompt.** Learner speech is English with target-language words mixed in. `language_codes` is a bias, not a filter: pinning `["es"]` pulls the learner's English toward Spanish, and listing `["en","es"]` risks the documented failure where a heavy accent gets transcribed in the wrong language. The realtime-agent model code-switches natively, so the config describes the audio instead ("an English-speaking learner… says Spanish words, sometimes mispronounced"). `language_detection=true` only reports the language per turn (shown in the UI); it doesn't constrain transcription, and nothing in the agent branches on it.
+
+**11. The tutor feeds what it just taught back into STT.** After the tutor says *"Schmetterling"*, the learner's next turn is very likely an attempt at *"Schmetterling"*. Each reply's tagged phrases are added to `keyterms_prompt`, and the reply text goes into `agent_context`, via `UpdateConfiguration`. No reconnect, no extra latency. It turns the hardest recognition case (a beginner mispronouncing a foreign word) into a constrained one.
+
+**12. Switching language mid-session.** Picking a new language re-steers STT with `UpdateConfiguration` (new prompt) on the same stream, and reopens the two TTS sessions with the new language's voice.

@@ -13,7 +13,6 @@ LLM_URL = os.environ.get("AAI_LLM_URL", "https://llmgw.us.assemblyai.com/v1/chat
 
 STT_MODEL = os.environ.get("STT_MODEL", "assemblyai-stt-3-7-realtime-agent")
 LLM_MODEL = os.environ.get("LLM_MODEL", "gemma-4-31b")
-TTS_VOICE = os.environ.get("TTS_VOICE", "aai-montgomery")
 TTS_SAMPLE_RATE = 24000
 
 # Turn detection. Learners pause mid-sentence while they search for a word
@@ -33,6 +32,20 @@ HOLD_S = float(os.environ.get("HOLD_S", "4"))
 # Merge a new turn into the previous one if the tutor had spoken less than this much
 # of its reply when the learner resumed talking.
 CONTINUATION_MAX_AUDIO_S = float(os.environ.get("CONTINUATION_MAX_AUDIO_S", "1.5"))
+
+LANGUAGES = {
+    # code: (name used in prompts, TTS `language` value, native TTS voice)
+    "es": ("Spanish", "spanish", "aai-antonioluis"),
+    "fr": ("French", "french", "aai-donatien"),
+    "de": ("German", "german", "aai-magdalena"),
+    "it": ("Italian", "italian", "aai-giada"),
+    "pt": ("Portuguese", "portuguese", "aai-nelson"),
+}
+
+# One persona speaks both languages: the target language's native voice, with the
+# TTS `language` switched per segment so each phrase gets the right phonology.
+# Set TUTOR_VOICE_EN to use a separate English voice for explanations instead.
+TUTOR_VOICE_EN = os.environ.get("TUTOR_VOICE_EN", "")
 
 # Barge-in filter (from AssemblyAI's voice-agent guide): don't let "mhm"/"okay"
 # interrupt the tutor mid-sentence.

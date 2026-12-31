@@ -1,8 +1,9 @@
 """AssemblyAI Streaming TTS session wrapper.
 
-Voice and language are fixed per WebSocket session. The agent opens its session when the
-conversation starts and keeps it open: there's no prewarm endpoint, so keeping it open is
-what keeps time-to-first-audio low.
+Language and voice are fixed per WebSocket session, so the agent keeps one session per
+language it speaks (English explanations + the target language phrase) open for the whole
+conversation; there's no prewarm endpoint, so keeping them open is what keeps
+time-to-first-audio low.
 """
 import asyncio
 import json

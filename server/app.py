@@ -1,6 +1,6 @@
 """FastAPI entrypoint: serves the web client and bridges one browser WebSocket per tutor session.
 
-The browser never sees the AssemblyAI key. All AssemblyAI connections (STT, TTS,
+The browser never sees the AssemblyAI key. All three AssemblyAI connections (STT, TTS x2,
 LLM Gateway) are opened server-side, which is also where a production deployment would put
 auth, rate limiting, and per-tenant data-residency routing (US/EU endpoints).
 """
@@ -50,7 +50,7 @@ async def ws_endpoint(ws: WebSocket):
                 data = json.loads(msg["text"])
                 if data.get("type") == "start":
                     try:
-                        await session.start()
+                        await session.start(data.get("target_language", "es"))
                     except Exception as e:
                         await send({"type": "error", "text": f"failed to start session: {e}"})
                 elif data.get("type") == "stop":

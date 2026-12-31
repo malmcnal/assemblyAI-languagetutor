@@ -1,4 +1,4 @@
-"""One tutoring conversation: STT -> LLM -> TTS, with barge-in and metrics."""
+"""One tutoring conversation: STT -> LLM -> language-routed TTS, with barge-in and metrics."""
 import asyncio
 import json
 import re
@@ -18,9 +18,12 @@ LOW_CONFIDENCE = 0.6
 class TutorSession:
     def __init__(self, send: Send):
         self.send = send
+        self.lang = "es"
         self.history: list[dict] = []
+        self.keyterms: list[str] = []
         self.stt: Optional[SttStream] = None
-        self.tts: Optional[TtsSession] = None
+        self.tts_en: Optional[TtsSession] = None
+        self.tts_target: Optional[TtsSession] = None
         self.reply_task: Optional[asyncio.Task] = None
         self.keepalive_task: Optional[asyncio.Task] = None
         # Continuation handling: if the learner keeps talking before the tutor has really
@@ -33,14 +36,33 @@ class TutorSession:
         self.hold_task: Optional[asyncio.Task] = None
 
     # ---- lifecycle -------------------------------------------------------------
-    async def start(self):
-        if self.stt:
+    async def start(self, lang: str):
+        if lang not in config.LANGUAGES:
+            lang = "es"
+        if self.stt and lang == self.lang:
             return
-        self.tts = TtsSession(config.TTS_VOICE, "english")
-        self.stt = SttStream(SttOptions(), self.on_stt_event)
-        await asyncio.gather(self.tts.connect(), self.stt.connect())
-        self.keepalive_task = asyncio.create_task(self._keepalive())
-        await self.log(f"session ready: stt={config.STT_MODEL} ({config.STT_MODE}), llm={config.LLM_MODEL}, voice={config.TTS_VOICE}")
+        await self._interrupt()
+        self.lang = lang
+        await self._open_tts()
+        if self.stt is None:
+            self.stt = SttStream(SttOptions(target_language=lang), self.on_stt_event)
+            await self.stt.connect()
+            self.keepalive_task = asyncio.create_task(self._keepalive())
+        else:
+            # Language switched mid-conversation: re-steer STT without reconnecting.
+            await self.stt.update(prompt=SttOptions(target_language=lang).prompt())
+        self.history = []
+        await self.log(f"session ready: target={config.LANGUAGES[lang][0]}, stt={config.STT_MODEL}, llm={config.LLM_MODEL}")
+
+    async def _open_tts(self):
+        name, tts_lang, voice = config.LANGUAGES[self.lang]
+        for s in (self.tts_en, self.tts_target):
+            if s:
+                await s.close()
+        # TTS language/voice are fixed per session, so one session per spoken language.
+        self.tts_en = TtsSession(config.TUTOR_VOICE_EN or voice, "english")
+        self.tts_target = TtsSession(voice, tts_lang)
+        await asyncio.gather(self.tts_en.connect(), self.tts_target.connect())
 
     async def audio(self, pcm: bytes):
         if self.stt:
@@ -52,17 +74,19 @@ class TutorSession:
             self.keepalive_task.cancel()
         if self.stt:
             await self.stt.close()
-        if self.tts:
-            await self.tts.close()
+        for s in (self.tts_en, self.tts_target):
+            if s:
+                await s.close()
 
     async def _keepalive(self):
         # TTS sessions close after 2 min idle; a tutoring session has long quiet stretches.
         while True:
             await asyncio.sleep(60)
-            try:
-                await self.tts.ws.send(json.dumps({"type": "KeepAlive"}))
-            except Exception:
-                pass
+            for s in (self.tts_en, self.tts_target):
+                try:
+                    await s.ws.send(json.dumps({"type": "KeepAlive"}))
+                except Exception:
+                    pass
 
     # ---- STT events --------------------------------------------------------------
     async def on_stt_event(self, msg: dict):
@@ -92,6 +116,7 @@ class TutorSession:
         words = msg.get("words", [])
         speech_end = self.stt.wall_time_of(words[-1]["end"]) if words else None
         eot_ms = (msg["_recv"] - speech_end) * 1000 if speech_end else None
+        langs = [msg["language_code"]] if msg.get("language_code") else []
         await self._interrupt(allow_merge=True)
         merged = False
         if self.held:
@@ -115,7 +140,7 @@ class TutorSession:
                 self.history.pop()
             merged = True
             await self.log("merged continuation into previous turn")
-        await self.send({"type": "user_turn", "text": text, "merged": merged})
+        await self.send({"type": "user_turn", "text": text, "languages": langs, "merged": merged})
         self.last_turn = {"text": text, "words": words}
         if looks_incomplete(text):
             self.held = {"text": text, "words": words, "args": (msg["_recv"], speech_end, eot_ms)}
@@ -148,32 +173,50 @@ class TutorSession:
                 await self.reply_task
             except (asyncio.CancelledError, Exception):
                 pass
-        if self.tts:
-            await self.tts.cancel()
+        for s in (self.tts_en, self.tts_target):
+            if s:
+                await s.cancel()
 
     # ---- reply pipeline ------------------------------------------------------------
     async def _reply(self, text, words, turn_recv, speech_end, eot_ms):
         unclear = [f"{w['text']} ({w['confidence']:.2f})" for w in words if w.get("confidence", 1) < LOW_CONFIDENCE]
         user_content = text + (f"\n[speech recognition low-confidence words: {', '.join(unclear)}]" if unclear else "")
         self.history.append({"role": "user", "content": user_content})
-        messages = [{"role": "system", "content": system_prompt()}] + self.history[-12:]
+        messages = [{"role": "system", "content": system_prompt(self.lang)}] + self.history[-12:]
 
         t_first_token = t_first_audio = None
         self.reply_audio_s = 0.0
         segmenter = Segmenter()
         raw_reply = ""
-        # Sentences are queued for TTS as soon as they're complete, so the first one is
-        # playing while the LLM is still writing the rest.
+        # Each segment starts synthesizing as soon as it's parsed (so the target-language
+        # session can prefetch while the English one is still talking); playback order is
+        # preserved by the forwarder draining segments in sequence.
         pending: asyncio.Queue = asyncio.Queue()
+
+        async def synth(seg):
+            buf: asyncio.Queue = asyncio.Queue()
+            session = self.tts_target if seg.is_target else self.tts_en
+
+            async def run():
+                try:
+                    async for chunk in session.speak(seg.text):
+                        buf.put_nowait(chunk)
+                finally:
+                    buf.put_nowait(None)
+
+            task = asyncio.create_task(run())
+            return seg, buf, task
 
         async def forward():
             nonlocal t_first_audio
             while True:
-                sentence = await pending.get()
-                if sentence is None:
+                item = await pending.get()
+                if item is None:
                     return
-                await self.send({"type": "agent_delta", "text": sentence + " "})
-                async for chunk in self.tts.speak(sentence):
+                seg, buf, task = item
+                display = f"“{seg.text}”" if seg.is_target else seg.text
+                await self.send({"type": "agent_delta", "text": display + " "})
+                while (chunk := await buf.get()) is not None:
                     if t_first_audio is None:
                         t_first_audio = time.perf_counter()
                         await self._metrics(speech_end, turn_recv, t_first_token, t_first_audio, eot_ms)
@@ -181,19 +224,26 @@ class TutorSession:
                     self.reply_audio_s += len(chunk) * 3 / 4 / 2 / config.TTS_SAMPLE_RATE
 
         forwarder = asyncio.create_task(forward())
+        tasks = []
         try:
             async for token in stream_tokens(messages):
                 if t_first_token is None:
                     t_first_token = time.perf_counter()
                 raw_reply += token
-                for sentence in segmenter.feed(token):
-                    pending.put_nowait(sentence)
-            for sentence in segmenter.flush():
-                pending.put_nowait(sentence)
+                for seg in segmenter.feed(token):
+                    item = await synth(seg)
+                    tasks.append(item[2])
+                    pending.put_nowait(item)
+            for seg in segmenter.flush():
+                item = await synth(seg)
+                tasks.append(item[2])
+                pending.put_nowait(item)
             pending.put_nowait(None)
             await forwarder
         except asyncio.CancelledError:
             forwarder.cancel()
+            for t in tasks:
+                t.cancel()
             raw_reply += " [interrupted by learner]"
             raise
         except Exception as e:
@@ -201,7 +251,24 @@ class TutorSession:
             await self.send({"type": "error", "text": str(e)})
         finally:
             self.history.append({"role": "assistant", "content": raw_reply})
+            await self._after_reply(raw_reply)
             await self.send({"type": "agent_done", "text": raw_reply})
+
+    async def _after_reply(self, raw_reply: str):
+        """Feed what the tutor just said back into STT for the learner's next turn.
+
+        The tutor just taught "Schmetterling"; the learner's next turn is very likely an
+        attempt at it. Adding taught phrases as keyterms and the reply as agent_context
+        is the single biggest accuracy lever for this use case, and it's free.
+        """
+        taught = [p.strip() for p in re.findall(r"<t>(.*?)</t>", raw_reply) if 0 < len(p.strip()) <= 50]
+        for p in taught:
+            if p not in self.keyterms:
+                self.keyterms.append(p)
+        self.keyterms = self.keyterms[-100:]
+        plain = re.sub(r"</?t>", "", raw_reply)[-1750:]
+        if self.stt and (taught or plain):
+            await self.stt.update(agent_context=plain, keyterms_prompt=self.keyterms)
 
     async def _metrics(self, speech_end, turn_recv, t_tok, t_audio, eot_ms):
         ms = lambda a, b: (b - a) * 1000 if a and b else None

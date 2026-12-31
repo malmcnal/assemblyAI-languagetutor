@@ -1,8 +1,8 @@
 // Browser client: streams mic PCM to our server, renders transcripts, plays TTS audio.
 // Server protocol (JSON text frames; mic audio goes up as binary frames):
-//   up:   {type:"start"}  | binary PCM16 16kHz | {type:"stop"}
+//   up:   {type:"start", target_language}  | binary PCM16 16kHz | {type:"stop"}
 //   down: {type:"partial", text}
-//         {type:"user_turn", text, merged}
+//         {type:"user_turn", text, languages}
 //         {type:"agent_delta", text} / {type:"agent_done", text}
 //         {type:"audio", sample_rate, data}   (base64 PCM16 mono)
 //         {type:"metrics", eot_ms, llm_ms, tts_ms, total_ms}
@@ -74,7 +74,8 @@ function onServerMessage(ev) {
         if (chat.lastChild && chat.lastChild.classList.contains("user")) chat.lastChild.remove();
         log("continuation merged into previous turn");
       }
-      addMsg("user", msg.text);
+      addMsg("user", msg.text, msg.languages?.length ? `heard: ${msg.languages.join(", ")}` : "");
+      $("m-lang").textContent = msg.languages?.join(", ") || "–";
       agentEl = null;
       break;
     case "agent_delta":
@@ -124,7 +125,7 @@ async function start() {
   ws = new WebSocket(`${proto}://${location.host}/ws`);
   ws.binaryType = "arraybuffer";
   ws.onopen = () => {
-    ws.send(JSON.stringify({ type: "start" }));
+    ws.send(JSON.stringify({ type: "start", target_language: $("lang").value }));
     workletNode.port.onmessage = (e) => ws.readyState === 1 && ws.send(e.data);
     $("status").textContent = "listening…";
   };
@@ -149,3 +150,6 @@ function stop() {
 }
 
 $("mic").onclick = () => (live ? stop() : start().catch((e) => log(String(e), "warn")));
+$("lang").onchange = () => {
+  if (live && ws.readyState === 1) ws.send(JSON.stringify({ type: "start", target_language: $("lang").value }));
+};

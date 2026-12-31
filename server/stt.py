@@ -1,13 +1,13 @@
 """Thin async client for AssemblyAI Streaming STT v3.
 
-Audio goes up as raw PCM16 binary frames; we read Begin / SpeechStarted / Turn /
-Termination events and hand them to a callback.
+Audio goes up as raw PCM16 binary frames; we read Begin / SpeechStarted /
+Turn / Termination events and hand them to a callback.
 """
 import asyncio
 import bisect
 import json
 import time
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Awaitable, Callable, Optional
 from urllib.parse import urlencode
 
@@ -18,9 +18,21 @@ from . import config
 
 @dataclass
 class SttOptions:
+    target_language: str = "es"
     mode: str = config.STT_MODE
     min_turn_silence_ms: Optional[int] = config.MIN_TURN_SILENCE_MS
     max_turn_silence_ms: Optional[int] = config.MAX_TURN_SILENCE_MS
+    use_prompt: bool = True
+    keyterms: list[str] = field(default_factory=list)
+
+    def prompt(self) -> str:
+        name = config.LANGUAGES[self.target_language][0]
+        # A description of the audio, not instructions (per AssemblyAI prompting guide).
+        return (
+            f"An English-speaking language learner talking to a {name} tutor. "
+            f"The learner speaks mostly English but says {name} words and phrases, "
+            f"sometimes mispronounced, and pauses while searching for words."
+        )
 
     def query(self) -> dict:
         q = {
@@ -28,11 +40,21 @@ class SttOptions:
             "sample_rate": 16000,
             "encoding": "pcm_s16le",
             "mode": self.mode,
+            # Reports language per turn; does NOT constrain transcription.
+            "language_detection": "true",
         }
+        # Deliberately NOT setting language_codes: it's a bias, and pinning it to the
+        # target language makes the learner's English drift, while pinning ["en", "es"]
+        # risks the docs' warning that multiple codes can pick the wrong one.
+        # Native code-switching + prompt + keyterms handles mixed speech instead.
         if self.min_turn_silence_ms is not None:
             q["min_turn_silence"] = self.min_turn_silence_ms
         if self.max_turn_silence_ms is not None:
             q["max_turn_silence"] = self.max_turn_silence_ms
+        if self.use_prompt:
+            q["prompt"] = self.prompt()
+        if self.keyterms:
+            q["keyterms_prompt"] = json.dumps(self.keyterms[:100])
         return q
 
 
