@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Phrasebook — voice agent on AssemblyAI</title>
+  <style>
+    :root {
+      --bg: #fafaf8; --panel: #ffffff; --ink: #1d1d1b; --muted: #6b6b66;
+      --line: #e6e4de; --accent: #2f5bea; --user: #eef2ff; --agent: #f4f3ef; --warn: #b4540a;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg:#141413; --panel:#1d1d1b; --ink:#ecebe6; --muted:#9b9a93; --line:#2e2d2a;
+              --accent:#7d9bff; --user:#1f2540; --agent:#25241f; --warn:#f0a04b; }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink);
+           font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    main { max-width: 1100px; margin: 0 auto; padding: 24px 16px; display: grid;
+           grid-template-columns: 1fr 340px; gap: 20px; }
+    @media (max-width: 860px) { main { grid-template-columns: 1fr; } }
+    h1 { font-size: 20px; margin: 0 0 4px; }
+    .sub { color: var(--muted); margin: 0 0 16px; }
+    .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px; }
+    .controls { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 14px; }
+    select, button { font: inherit; padding: 8px 12px; border-radius: 8px; border: 1px solid var(--line);
+                     background: var(--panel); color: var(--ink); }
+    button.primary { background: var(--accent); color: #fff; border-color: var(--accent); cursor: pointer; }
+    button.primary.live { background: #c0392b; border-color: #c0392b; }
+    #status { color: var(--muted); font-size: 13px; }
+    #chat { min-height: 380px; max-height: 60vh; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
+    .msg { padding: 10px 12px; border-radius: 10px; max-width: 85%; white-space: pre-wrap; }
+    .msg.user { background: var(--user); align-self: flex-end; }
+    .msg.agent { background: var(--agent); align-self: flex-start; }
+    .msg .meta { display: block; font-size: 12px; color: var(--muted); margin-top: 4px; }
+    #partial { color: var(--muted); font-style: italic; min-height: 22px; margin-top: 10px; }
+    h2 { font-size: 14px; margin: 0 0 10px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
+    td { padding: 5px 0; border-bottom: 1px solid var(--line); }
+    td:last-child { text-align: right; }
+    #log { font: 12px/1.4 ui-monospace, Menlo, monospace; color: var(--muted); max-height: 260px;
+           overflow-y: auto; white-space: pre-wrap; margin-top: 8px; }
+    .warn { color: var(--warn); }
+  </style>
+</head>
+<body>
+<main>
+  <section>
+    <h1>Phrasebook</h1>
+    <p class="sub">A voice agent on AssemblyAI: streaming STT → LLM Gateway → streaming TTS.</p>
+    <div class="panel">
+      <div class="controls">
+        <button id="mic" class="primary">Start talking</button>
+        <span id="status">idle</span>
+      </div>
+      <div id="chat"></div>
+      <div id="partial"></div>
+    </div>
+  </section>
+
+  <aside>
+    <div class="panel">
+      <h2>Last turn latency</h2>
+      <table>
+        <tr><td>Speech end → final transcript</td><td id="m-eot">–</td></tr>
+        <tr><td>Transcript → first LLM token</td><td id="m-llm">–</td></tr>
+        <tr><td>First token → first audio</td><td id="m-tts">–</td></tr>
+        <tr><td><b>Speech end → agent audio</b></td><td id="m-total"><b>–</b></td></tr>
+      </table>
+      <h2 style="margin-top:16px">Event log</h2>
+      <div id="log"></div>
+    </div>
+  </aside>
+</main>
+<script src="/static/app.js"></script>
+</body>
+</html>
