@@ -10,6 +10,7 @@ import json
 from typing import AsyncIterator, Optional
 from urllib.parse import urlencode
 
+import httpx
 import websockets
 
 from . import config
@@ -116,3 +117,22 @@ class TtsSession:
         finally:
             self._release()
 
+
+async def synthesize_pcm16k(text: str, voice_id: str, language: str) -> bytes:
+    """One-shot HTTP TTS at 16 kHz, used by the eval harness to build test audio."""
+    async with httpx.AsyncClient(timeout=60) as client:
+        r = await client.post(
+            config.TTS_HTTP_URL,
+            headers={"Authorization": config.API_KEY},
+            json={
+                "text": text,
+                "voice_id": voice_id,
+                "language": language,
+                "sample_rate": 16000,
+                "encoding": "pcm_s16le",
+                "container": "raw",
+                "stream": False,
+            },
+        )
+        r.raise_for_status()
+        return r.content

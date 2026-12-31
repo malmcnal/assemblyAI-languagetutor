@@ -1,0 +1,1097 @@
+{
+  "stt_model": "assemblyai-stt-3-7-realtime-agent",
+  "summary": {
+    "baseline": {
+      "n": 15,
+      "term_acc_strict": 0.9333333333333333,
+      "term_acc_lenient": 0.9333333333333333,
+      "false_split_rate": null,
+      "visible_split_rate": null,
+      "eot_p50": 426.51578900040477,
+      "eot_p95": 1513.1489304007118,
+      "wer": 0.03809523809523809,
+      "errors": 0
+    },
+    "tuned": {
+      "n": 15,
+      "term_acc_strict": 0.9333333333333333,
+      "term_acc_lenient": 0.9333333333333333,
+      "false_split_rate": null,
+      "visible_split_rate": null,
+      "eot_p50": 431.1593729980814,
+      "eot_p95": 1505.544649897638,
+      "wer": 0.03809523809523809,
+      "errors": 0
+    },
+    "tuned+context": {
+      "n": 15,
+      "term_acc_strict": 1.0,
+      "term_acc_lenient": 1.0,
+      "false_split_rate": null,
+      "visible_split_rate": null,
+      "eot_p50": 402.37223000076483,
+      "eot_p95": 1518.4924521025096,
+      "wer": 0.0,
+      "errors": 0
+    }
+  },
+  "by_category": {
+    "baseline": {
+      "code_switch": {
+        "n": 15,
+        "term_acc_strict": 0.9333333333333333,
+        "term_acc_lenient": 0.9333333333333333,
+        "false_split_rate": null,
+        "visible_split_rate": null,
+        "eot_p50": 426.51578900040477,
+        "eot_p95": 1513.1489304007118,
+        "wer": 0.03809523809523809,
+        "errors": 0
+      }
+    },
+    "tuned": {
+      "code_switch": {
+        "n": 15,
+        "term_acc_strict": 0.9333333333333333,
+        "term_acc_lenient": 0.9333333333333333,
+        "false_split_rate": null,
+        "visible_split_rate": null,
+        "eot_p50": 431.1593729980814,
+        "eot_p95": 1505.544649897638,
+        "wer": 0.03809523809523809,
+        "errors": 0
+      }
+    },
+    "tuned+context": {
+      "code_switch": {
+        "n": 15,
+        "term_acc_strict": 1.0,
+        "term_acc_lenient": 1.0,
+        "false_split_rate": null,
+        "visible_split_rate": null,
+        "eot_p50": 402.37223000076483,
+        "eot_p95": 1518.4924521025096,
+        "wer": 0.0,
+        "errors": 0
+      }
+    }
+  },
+  "rows": {
+    "baseline": [
+      {
+        "id": "cs-es-01@v0",
+        "category": "code_switch",
+        "lang": "es",
+        "reference": "What does mariposa mean in English?",
+        "hypothesis": "What does Mariposa mean? In English.",
+        "turns": [
+          "What does Mariposa mean?",
+          "In English."
+        ],
+        "languages": [
+          "en",
+          "en"
+        ],
+        "n_turns": 2,
+        "false_split": true,
+        "visible_split": false,
+        "term_acc_strict": 1.0,
+        "term_acc_lenient": 1.0,
+        "eot_ms": 405.96481199827394,
+        "wer": 0.0,
+        "model": "assemblyai-stt-3-7-realtime-agent",
+        "error": null
+      },
+      {
+        "id": "cs-es-01@v1",
+        "category": "code_switch",
+        "lang": "es",
+        "reference": "What does mariposa mean in English?",
+        "hypothesis": "What does mariposa mean in English?",
+        "turns": [
+          "What does mariposa mean in English?"
+        ],
+        "languages": [
+          "en"
+        ],
+        "n_turns": 1,
+        "false_split": false,
+        "visible_split": false,
+        "term_acc_strict": 1.0,
+        "term_acc_lenient": 1.0,
+        "eot_ms": 1485.2106310027011,
+        "wer": 0.0,
+        "model": "assemblyai-stt-3-7-realtime-agent",
+        "error": null
+      },
+      {
+        "id": "cs-es-01@v2",
+        "category": "code_switch",
+        "lang": "es",
+        "reference": "What does mariposa mean in English?",
+        "hypothesis": "What does mariposa mean in English?",
+        "turns": [
+          "What does mariposa mean in English?"
+        ],
+        "languages": [
+          "en"
+        ],
+        "n_turns": 1,
+        "false_split": false,
+        "visible_split": false,
+        "term_acc_strict": 1.0,
+        "term_acc_lenient": 1.0,
+        "eot_ms": 1466.6338309980347,
+        "wer": 0.0,
+        "model": "assemblyai-stt-3-7-realtime-agent",
+        "error": null
+      },
+      {
+        "id": "cs-de-01@v0",
+        "category": "code_switch",
+        "lang": "de",
+        "reference": "Is it der Schmetterling or die Schmetterling?",
+        "hypothesis": "Is it dischmettling or dischmettling?",
+        "turns": [
+          "Is it dischmettling or dischmettling?"
+        ],
+        "languages": [
+          "de"
+        ],
+        "n_turns": 1,
+        "false_split": false,
+        "visible_split": false,
+        "term_acc_strict": 0.0,
+        "term_acc_lenient": 0.0,
+        "eot_ms": 575.9271899987652,
+        "wer": 0.5714285714285714,
+        "model": "assemblyai-stt-3-7-realtime-agent",
+        "error": null
+      },
+      {
+        "id": "cs-de-01@v1",
+        "category": "code_switch",
+        "lang": "de",
+        "reference": "Is it der Schmetterling or die Schmetterling?",
+        "hypothesis": "Is it der Schmetterling or die Schmetterling?",
+        "turns": [
+          "Is it der Schmetterling or die Schmetterling?"
+        ],
+        "languages": [
+          "de"
+        ],
+        "n_turns": 1,
+        "false_split": false,
+        "visible_split": false,
+        "term_acc_strict": 1.0,
+        "term_acc_lenient": 1.0,
+        "eot_ms": 1509.2334180008038,
+        "wer": 0.0,
+        "model": "assemblyai-stt-3-7-realtime-agent",
+        "error": null
+      },
+      {
+        "id": "cs-de-01@v2",
+        "category": "code_switch",
+        "lang": "de",
+        "reference": "Is it der Schmetterling or die Schmetterling?",
+        "hypothesis": "Is it der Schmetterling or die Schmetterling?",
+        "turns": [
+          "Is it der Schmetterling or die Schmetterling?"
+        ],
+        "languages": [
+          "de"
+        ],
+        "n_turns": 1,
+        "false_split": false,
+        "visible_split": false,
+        "term_acc_strict": 1.0,
+        "term_acc_lenient": 1.0,
+        "eot_ms": 1408.2593790008104,
+        "wer": 0.0,
+        "model": "assemblyai-stt-3-7-realtime-agent",
+        "error": null
+      },
+      {
+        "id": "cs-fr-01@v0",
+        "category": "code_switch",
+        "lang": "fr",
+        "reference": "When do I use je voudrais instead of je veux?",
+        "hypothesis": "When do I use je voudrais? Instead of je veux.",
+        "turns": [
+          "When do I use je voudrais?",
+          "Instead of je veux."
+        ],
+        "languages": [
+          "fr",
+          "fr"
+        ],
+        "n_turns": 2,
+        "false_split": true,
+        "visible_split": false,
+        "term_acc_strict": 1.0,
+        "term_acc_lenient": 1.0,
+        "eot_ms": 357.1270699976594,
+        "wer": 0.0,
+        "model": "assemblyai-stt-3-7-realtime-agent",
+        "error": null
+      },
+      {
+        "id": "cs-fr-01@v1",
+        "category": "code_switch",
+        "lang": "fr",
+        "reference": "When do I use je voudrais instead of je veux?",
+        "hypothesis": "When do I use je voudrais instead of je veux?",
+        "turns": [
+          "When do I use je voudrais instead of je veux?"
+        ],
+        "languages": [
+          "fr"
+        ],
+        "n_turns": 1,
+        "false_split": false,
+        "visible_split": false,
+        "term_acc_strict": 1.0,
+        "term_acc_lenient": 1.0,
+        "eot_ms": 426.51578900040477,
+        "wer": 0.0,
+        "model": "assemblyai-stt-3-7-realtime-agent",
+        "error": null
+      },
+      {
+        "id": "cs-fr-01@v2",
+        "category": "code_switch",
+        "lang": "fr",
+        "reference": "When do I use je voudrais instead of je veux?",
+        "hypothesis": "When do I use je voudrais instead of je veux?",
+        "turns": [
+          "When do I use je voudrais instead of je veux?"
+        ],
+        "languages": [
+          "fr"
+        ],
+        "n_turns": 1,
+        "false_split": false,
+        "visible_split": false,
+        "term_acc_strict": 1.0,
+        "term_acc_lenient": 1.0,
+        "eot_ms": 352.18631099996855,
+        "wer": 0.0,
+        "model": "assemblyai-stt-3-7-realtime-agent",
+        "error": null
+      },
+      {
+        "id": "cs-it-01@v0",
+        "category": "code_switch",
+        "lang": "it",
+        "reference": "Does buongiorno work in the evening or should I say buonasera?",
+        "hypothesis": "Does Buongiorno work in the evening, or should I say Buonasera?",
+        "turns": [
+          "Does Buongiorno work in the evening, or should I say Buonasera?"
+        ],
+        "languages": [
+          "en"
+        ],
+        "n_turns": 1,
+        "false_split": false,
+        "visible_split": false,
+        "term_acc_strict": 1.0,
+        "term_acc_lenient": 1.0,
+        "eot_ms": 1522.2851260004973,
+        "wer": 0.0,
+        "model": "assemblyai-stt-3-7-realtime-agent",
+        "error": null
+      },
+      {
+        "id": "cs-it-01@v1",
+        "category": "code_switch",
+        "lang": "it",
+        "reference": "Does buongiorno work in the evening or should I say buonasera?",
+        "hypothesis": "Does Buongiorno work in the evening? Or should I say, buonasera?",
+        "turns": [
+          "Does Buongiorno work in the evening?",
+          "Or should I say, buonasera?"
+        ],
+        "languages": [
+          "en",
+          "en"
+        ],
+        "n_turns": 2,
+        "false_split": true,
+        "visible_split": false,
+        "term_acc_strict": 1.0,
+        "term_acc_lenient": 1.0,
+        "eot_ms": 300.72032300085993,
+        "wer": 0.0,
+        "model": "assemblyai-stt-3-7-realtime-agent",
+        "error": null
+      },
+      {
+        "id": "cs-it-01@v2",
+        "category": "code_switch",
+        "lang": "it",
+        "reference": "Does buongiorno work in the evening or should I say buonasera?",
+        "hypothesis": "Does buongiorno work in the evening, or should I say buonasera?",
+        "turns": [
+          "Does buongiorno work in the evening, or should I say buonasera?"
+        ],
+        "languages": [
+          "en"
+        ],
+        "n_turns": 1,
+        "false_split": false,
+        "visible_split": false,
+        "term_acc_strict": 1.0,
+        "term_acc_lenient": 1.0,
+        "eot_ms": 1424.943803001952,
+        "wer": 0.0,
+        "model": "assemblyai-stt-3-7-realtime-agent",
+        "error": null
+      },
+      {
+        "id": "cs-pt-01@v0",
+        "category": "code_switch",
+        "lang": "pt",
+        "reference": "What's the difference between obrigado and obrigada?",
+        "hypothesis": "What's the difference between obrigado and obrigada?",
+        "turns": [
+          "What's the difference between obrigado and obrigada?"
+        ],
+        "languages": [
+          "en"
+        ],
+        "n_turns": 1,
+        "false_split": false,
+        "visible_split": false,
+        "term_acc_strict": 1.0,
+        "term_acc_lenient": 1.0,
+        "eot_ms": 415.8396890015865,
+        "wer": 0.0,
+        "model": "assemblyai-stt-3-7-realtime-agent",
+        "error": null
+      },
+      {
+        "id": "cs-pt-01@v1",
+        "category": "code_switch",
+        "lang": "pt",
+        "reference": "What's the difference between obrigado and obrigada?",
+        "hypothesis": "What's the difference between obrigado and obrigada?",
+        "turns": [
+          "What's the difference between obrigado and obrigada?"
+        ],
+        "languages": [
+          "en"
+        ],
+        "n_turns": 1,
+        "false_split": false,
+        "visible_split": false,
+        "term_acc_strict": 1.0,
+        "term_acc_lenient": 1.0,
+        "eot_ms": 371.4940720019513,
+        "wer": 0.0,
+        "model": "assemblyai-stt-3-7-realtime-agent",
+        "error": null
+      },
+      {
+        "id": "cs-pt-01@v2",
+        "category": "code_switch",
+        "lang": "pt",
+        "reference": "What's the difference between obrigado and obrigada?",
+        "hypothesis": "What's the difference between obrigado and obrigada?",
+        "turns": [
+          "What's the difference between obrigado and obrigada?"
+        ],
+        "languages": [
+          "en"
+        ],
+        "n_turns": 1,
+        "false_split": false,
+        "visible_split": false,
+        "term_acc_strict": 1.0,
+        "term_acc_lenient": 1.0,
+        "eot_ms": 371.0995270012063,
+        "wer": 0.0,
+        "model": "assemblyai-stt-3-7-realtime-agent",
+        "error": null
+      }
+    ],
+    "tuned": [
+      {
+        "id": "cs-es-01@v0",
+        "category": "code_switch",
+        "lang": "es",
+        "reference": "What does mariposa mean in English?",
+        "hypothesis": "What does mariposa mean? In English.",
+        "turns": [
+          "What does mariposa mean?",
+          "In English."
+        ],
+        "languages": [
+          "en",
+          "en"
+        ],
+        "n_turns": 2,
+        "false_split": true,
+        "visible_split": false,
+        "term_acc_strict": 1.0,
+        "term_acc_lenient": 1.0,
+        "eot_ms": 410.27629500240437,
+        "wer": 0.0,
+        "model": "assemblyai-stt-3-7-realtime-agent",
+        "error": null
+      },
+      {
+        "id": "cs-es-01@v1",
+        "category": "code_switch",
+        "lang": "es",
+        "reference": "What does mariposa mean in English?",
+        "hypothesis": "What does mariposa mean in English?",
+        "turns": [
+          "What does mariposa mean in English?"
+        ],
+        "languages": [
+          "en"
+        ],
+        "n_turns": 1,
+        "false_split": false,
+        "visible_split": false,
+        "term_acc_strict": 1.0,
+        "term_acc_lenient": 1.0,
+        "eot_ms": 1486.7721709997568,
+        "wer": 0.0,
+        "model": "assemblyai-stt-3-7-realtime-agent",
+        "error": null
+      },
+      {
+        "id": "cs-es-01@v2",
+        "category": "code_switch",
+        "lang": "es",
+        "reference": "What does mariposa mean in English?",
+        "hypothesis": "What does mariposa mean in English?",
+        "turns": [
+          "What does mariposa mean in English?"
+        ],
+        "languages": [
+          "en"
+        ],
+        "n_turns": 1,
+        "false_split": false,
+        "visible_split": false,
+        "term_acc_strict": 1.0,
+        "term_acc_lenient": 1.0,
+        "eot_ms": 1464.9612959983642,
+        "wer": 0.0,
+        "model": "assemblyai-stt-3-7-realtime-agent",
+        "error": null
+      },
+      {
+        "id": "cs-de-01@v0",
+        "category": "code_switch",
+        "lang": "de",
+        "reference": "Is it der Schmetterling or die Schmetterling?",
+        "hypothesis": "Is it deschmetterling or deschmetterling?",
+        "turns": [
+          "Is it deschmetterling or deschmetterling?"
+        ],
+        "languages": [
+          "de"
+        ],
+        "n_turns": 1,
+        "false_split": false,
+        "visible_split": false,
+        "term_acc_strict": 0.0,
+        "term_acc_lenient": 0.0,
+        "eot_ms": 573.3784680014651,
+        "wer": 0.5714285714285714,
+        "model": "assemblyai-stt-3-7-realtime-agent",
+        "error": null
+      },
+      {
+        "id": "cs-de-01@v1",
+        "category": "code_switch",
+        "lang": "de",
+        "reference": "Is it der Schmetterling or die Schmetterling?",
+        "hypothesis": "Is it der Schmetterling or die Schmetterling?",
+        "turns": [
+          "Is it der Schmetterling or die Schmetterling?"
+        ],
+        "languages": [
+          "de"
+        ],
+        "n_turns": 1,
+        "false_split": false,
+        "visible_split": false,
+        "term_acc_strict": 1.0,
+        "term_acc_lenient": 1.0,
+        "eot_ms": 1498.427772996365,
+        "wer": 0.0,
+        "model": "assemblyai-stt-3-7-realtime-agent",
+        "error": null
+      },
+      {
+        "id": "cs-de-01@v2",
+        "category": "code_switch",
+        "lang": "de",
+        "reference": "Is it der Schmetterling or die Schmetterling?",
+        "hypothesis": "Is it der Schmetterling or die Schmetterling?",
+        "turns": [
+          "Is it der Schmetterling or die Schmetterling?"
+        ],
+        "languages": [
+          "de"
+        ],
+        "n_turns": 1,
+        "false_split": false,
+        "visible_split": false,
+        "term_acc_strict": 1.0,
+        "term_acc_lenient": 1.0,
+        "eot_ms": 1402.728938996006,
+        "wer": 0.0,
+        "model": "assemblyai-stt-3-7-realtime-agent",
+        "error": null
+      },
+      {
+        "id": "cs-fr-01@v0",
+        "category": "code_switch",
+        "lang": "fr",
+        "reference": "When do I use je voudrais instead of je veux?",
+        "hypothesis": "When do I use je voudrais? instead of je veux?",
+        "turns": [
+          "When do I use je voudrais?",
+          "instead of je veux?"
+        ],
+        "languages": [
+          "fr",
+          "fr"
+        ],
+        "n_turns": 2,
+        "false_split": true,
+        "visible_split": false,
+        "term_acc_strict": 1.0,
+        "term_acc_lenient": 1.0,
+        "eot_ms": 352.3117029981222,
+        "wer": 0.0,
+        "model": "assemblyai-stt-3-7-realtime-agent",
+        "error": null
+      },
+      {
+        "id": "cs-fr-01@v1",
+        "category": "code_switch",
+        "lang": "fr",
+        "reference": "When do I use je voudrais instead of je veux?",
+        "hypothesis": "When do I use je voudrais instead of je veux?",
+        "turns": [
+          "When do I use je voudrais instead of je veux?"
+        ],
+        "languages": [
+          "fr"
+        ],
+        "n_turns": 1,
+        "false_split": false,
+        "visible_split": false,
+        "term_acc_strict": 1.0,
+        "term_acc_lenient": 1.0,
+        "eot_ms": 431.1593729980814,
+        "wer": 0.0,
+        "model": "assemblyai-stt-3-7-realtime-agent",
+        "error": null
+      },
+      {
+        "id": "cs-fr-01@v2",
+        "category": "code_switch",
+        "lang": "fr",
+        "reference": "When do I use je voudrais instead of je veux?",
+        "hypothesis": "When do I use je voudrais instead of je veux?",
+        "turns": [
+          "When do I use je voudrais instead of je veux?"
+        ],
+        "languages": [
+          "fr"
+        ],
+        "n_turns": 1,
+        "false_split": false,
+        "visible_split": false,
+        "term_acc_strict": 1.0,
+        "term_acc_lenient": 1.0,
+        "eot_ms": 350.5110000005516,
+        "wer": 0.0,
+        "model": "assemblyai-stt-3-7-realtime-agent",
+        "error": null
+      },
+      {
+        "id": "cs-it-01@v0",
+        "category": "code_switch",
+        "lang": "it",
+        "reference": "Does buongiorno work in the evening or should I say buonasera?",
+        "hypothesis": "Does buongiorno work in the evening, or should I say buonasera?",
+        "turns": [
+          "Does buongiorno work in the evening, or should I say buonasera?"
+        ],
+        "languages": [
+          "en"
+        ],
+        "n_turns": 1,
+        "false_split": false,
+        "visible_split": false,
+        "term_acc_strict": 1.0,
+        "term_acc_lenient": 1.0,
+        "eot_ms": 1522.1506960006081,
+        "wer": 0.0,
+        "model": "assemblyai-stt-3-7-realtime-agent",
+        "error": null
+      },
+      {
+        "id": "cs-it-01@v1",
+        "category": "code_switch",
+        "lang": "it",
+        "reference": "Does buongiorno work in the evening or should I say buonasera?",
+        "hypothesis": "Does Buongiorno work in the evening? Or should I say, buonasera?",
+        "turns": [
+          "Does Buongiorno work in the evening?",
+          "Or should I say, buonasera?"
+        ],
+        "languages": [
+          "en",
+          "en"
+        ],
+        "n_turns": 2,
+        "false_split": true,
+        "visible_split": false,
+        "term_acc_strict": 1.0,
+        "term_acc_lenient": 1.0,
+        "eot_ms": 296.3924000032421,
+        "wer": 0.0,
+        "model": "assemblyai-stt-3-7-realtime-agent",
+        "error": null
+      },
+      {
+        "id": "cs-it-01@v2",
+        "category": "code_switch",
+        "lang": "it",
+        "reference": "Does buongiorno work in the evening or should I say buonasera?",
+        "hypothesis": "Does buongiorno work in the evening, or should I say buonasera?",
+        "turns": [
+          "Does buongiorno work in the evening, or should I say buonasera?"
+        ],
+        "languages": [
+          "en"
+        ],
+        "n_turns": 1,
+        "false_split": false,
+        "visible_split": false,
+        "term_acc_strict": 1.0,
+        "term_acc_lenient": 1.0,
+        "eot_ms": 1428.62586100091,
+        "wer": 0.0,
+        "model": "assemblyai-stt-3-7-realtime-agent",
+        "error": null
+      },
+      {
+        "id": "cs-pt-01@v0",
+        "category": "code_switch",
+        "lang": "pt",
+        "reference": "What's the difference between obrigado and obrigada?",
+        "hypothesis": "What's the difference between obrigado and obrigada?",
+        "turns": [
+          "What's the difference between obrigado and obrigada?"
+        ],
+        "languages": [
+          "en"
+        ],
+        "n_turns": 1,
+        "false_split": false,
+        "visible_split": false,
+        "term_acc_strict": 1.0,
+        "term_acc_lenient": 1.0,
+        "eot_ms": 409.0571109991288,
+        "wer": 0.0,
+        "model": "assemblyai-stt-3-7-realtime-agent",
+        "error": null
+      },
+      {
+        "id": "cs-pt-01@v1",
+        "category": "code_switch",
+        "lang": "pt",
+        "reference": "What's the difference between obrigado and obrigada?",
+        "hypothesis": "What's the difference between obrigado and obrigada?",
+        "turns": [
+          "What's the difference between obrigado and obrigada?"
+        ],
+        "languages": [
+          "en"
+        ],
+        "n_turns": 1,
+        "false_split": false,
+        "visible_split": false,
+        "term_acc_strict": 1.0,
+        "term_acc_lenient": 1.0,
+        "eot_ms": 381.5156319978996,
+        "wer": 0.0,
+        "model": "assemblyai-stt-3-7-realtime-agent",
+        "error": null
+      },
+      {
+        "id": "cs-pt-01@v2",
+        "category": "code_switch",
+        "lang": "pt",
+        "reference": "What's the difference between obrigado and obrigada?",
+        "hypothesis": "What's the difference between obrigado and obrigada?",
+        "turns": [
+          "What's the difference between obrigado and obrigada?"
+        ],
+        "languages": [
+          "en"
+        ],
+        "n_turns": 1,
+        "false_split": false,
+        "visible_split": false,
+        "term_acc_strict": 1.0,
+        "term_acc_lenient": 1.0,
+        "eot_ms": 379.22210800024914,
+        "wer": 0.0,
+        "model": "assemblyai-stt-3-7-realtime-agent",
+        "error": null
+      }
+    ],
+    "tuned+context": [
+      {
+        "id": "cs-es-01@v0",
+        "category": "code_switch",
+        "lang": "es",
+        "reference": "What does mariposa mean in English?",
+        "hypothesis": "What does mariposa mean? In English.",
+        "turns": [
+          "What does mariposa mean?",
+          "In English."
+        ],
+        "languages": [
+          "en",
+          "en"
+        ],
+        "n_turns": 2,
+        "false_split": true,
+        "visible_split": false,
+        "term_acc_strict": 1.0,
+        "term_acc_lenient": 1.0,
+        "eot_ms": 402.37223000076483,
+        "wer": 0.0,
+        "model": "assemblyai-stt-3-7-realtime-agent",
+        "error": null
+      },
+      {
+        "id": "cs-es-01@v1",
+        "category": "code_switch",
+        "lang": "es",
+        "reference": "What does mariposa mean in English?",
+        "hypothesis": "What does mariposa mean in English?",
+        "turns": [
+          "What does mariposa mean in English?"
+        ],
+        "languages": [
+          "en"
+        ],
+        "n_turns": 1,
+        "false_split": false,
+        "visible_split": false,
+        "term_acc_strict": 1.0,
+        "term_acc_lenient": 1.0,
+        "eot_ms": 1528.2496100007847,
+        "wer": 0.0,
+        "model": "assemblyai-stt-3-7-realtime-agent",
+        "error": null
+      },
+      {
+        "id": "cs-es-01@v2",
+        "category": "code_switch",
+        "lang": "es",
+        "reference": "What does mariposa mean in English?",
+        "hypothesis": "What does mariposa mean in English?",
+        "turns": [
+          "What does mariposa mean in English?"
+        ],
+        "languages": [
+          "en"
+        ],
+        "n_turns": 1,
+        "false_split": false,
+        "visible_split": false,
+        "term_acc_strict": 1.0,
+        "term_acc_lenient": 1.0,
+        "eot_ms": 1457.309407996945,
+        "wer": 0.0,
+        "model": "assemblyai-stt-3-7-realtime-agent",
+        "error": null
+      },
+      {
+        "id": "cs-de-01@v0",
+        "category": "code_switch",
+        "lang": "de",
+        "reference": "Is it der Schmetterling or die Schmetterling?",
+        "hypothesis": "Is it der Schmetterling or die Schmetterling?",
+        "turns": [
+          "Is it der Schmetterling or die Schmetterling?"
+        ],
+        "languages": [
+          "de"
+        ],
+        "n_turns": 1,
+        "false_split": false,
+        "visible_split": false,
+        "term_acc_strict": 1.0,
+        "term_acc_lenient": 1.0,
+        "eot_ms": 1514.3108130032488,
+        "wer": 0.0,
+        "model": "assemblyai-stt-3-7-realtime-agent",
+        "error": null
+      },
+      {
+        "id": "cs-de-01@v1",
+        "category": "code_switch",
+        "lang": "de",
+        "reference": "Is it der Schmetterling or die Schmetterling?",
+        "hypothesis": "Is it der Schmetterling or die Schmetterling?",
+        "turns": [
+          "Is it der Schmetterling or die Schmetterling?"
+        ],
+        "languages": [
+          "de"
+        ],
+        "n_turns": 1,
+        "false_split": false,
+        "visible_split": false,
+        "term_acc_strict": 1.0,
+        "term_acc_lenient": 1.0,
+        "eot_ms": 1498.8958619978803,
+        "wer": 0.0,
+        "model": "assemblyai-stt-3-7-realtime-agent",
+        "error": null
+      },
+      {
+        "id": "cs-de-01@v2",
+        "category": "code_switch",
+        "lang": "de",
+        "reference": "Is it der Schmetterling or die Schmetterling?",
+        "hypothesis": "Is it der Schmetterling or die Schmetterling?",
+        "turns": [
+          "Is it der Schmetterling or die Schmetterling?"
+        ],
+        "languages": [
+          "de"
+        ],
+        "n_turns": 1,
+        "false_split": false,
+        "visible_split": false,
+        "term_acc_strict": 1.0,
+        "term_acc_lenient": 1.0,
+        "eot_ms": 1412.7329719995032,
+        "wer": 0.0,
+        "model": "assemblyai-stt-3-7-realtime-agent",
+        "error": null
+      },
+      {
+        "id": "cs-fr-01@v0",
+        "category": "code_switch",
+        "lang": "fr",
+        "reference": "When do I use je voudrais instead of je veux?",
+        "hypothesis": "When do I use je voudrais? Instead of je veux.",
+        "turns": [
+          "When do I use je voudrais?",
+          "Instead of je veux."
+        ],
+        "languages": [
+          "fr",
+          "fr"
+        ],
+        "n_turns": 2,
+        "false_split": true,
+        "visible_split": false,
+        "term_acc_strict": 1.0,
+        "term_acc_lenient": 1.0,
+        "eot_ms": 355.59974900024827,
+        "wer": 0.0,
+        "model": "assemblyai-stt-3-7-realtime-agent",
+        "error": null
+      },
+      {
+        "id": "cs-fr-01@v1",
+        "category": "code_switch",
+        "lang": "fr",
+        "reference": "When do I use je voudrais instead of je veux?",
+        "hypothesis": "When do I use je voudrais instead of je veux?",
+        "turns": [
+          "When do I use je voudrais instead of je veux?"
+        ],
+        "languages": [
+          "fr"
+        ],
+        "n_turns": 1,
+        "false_split": false,
+        "visible_split": false,
+        "term_acc_strict": 1.0,
+        "term_acc_lenient": 1.0,
+        "eot_ms": 428.82399799782434,
+        "wer": 0.0,
+        "model": "assemblyai-stt-3-7-realtime-agent",
+        "error": null
+      },
+      {
+        "id": "cs-fr-01@v2",
+        "category": "code_switch",
+        "lang": "fr",
+        "reference": "When do I use je voudrais instead of je veux?",
+        "hypothesis": "When do I use je voudrais instead of je veux?",
+        "turns": [
+          "When do I use je voudrais instead of je veux?"
+        ],
+        "languages": [
+          "fr"
+        ],
+        "n_turns": 1,
+        "false_split": false,
+        "visible_split": false,
+        "term_acc_strict": 1.0,
+        "term_acc_lenient": 1.0,
+        "eot_ms": 350.16563099998166,
+        "wer": 0.0,
+        "model": "assemblyai-stt-3-7-realtime-agent",
+        "error": null
+      },
+      {
+        "id": "cs-it-01@v0",
+        "category": "code_switch",
+        "lang": "it",
+        "reference": "Does buongiorno work in the evening or should I say buonasera?",
+        "hypothesis": "Does buongiorno work in the evening, or should I say buonasera?",
+        "turns": [
+          "Does buongiorno work in the evening, or should I say buonasera?"
+        ],
+        "languages": [
+          "en"
+        ],
+        "n_turns": 1,
+        "false_split": false,
+        "visible_split": false,
+        "term_acc_strict": 1.0,
+        "term_acc_lenient": 1.0,
+        "eot_ms": 389.48669000455993,
+        "wer": 0.0,
+        "model": "assemblyai-stt-3-7-realtime-agent",
+        "error": null
+      },
+      {
+        "id": "cs-it-01@v1",
+        "category": "code_switch",
+        "lang": "it",
+        "reference": "Does buongiorno work in the evening or should I say buonasera?",
+        "hypothesis": "Does buongiorno work in the evening? Or should I say... buonasera?",
+        "turns": [
+          "Does buongiorno work in the evening?",
+          "Or should I say...",
+          "buonasera?"
+        ],
+        "languages": [
+          "en",
+          "en",
+          "en"
+        ],
+        "n_turns": 3,
+        "false_split": true,
+        "visible_split": false,
+        "term_acc_strict": 1.0,
+        "term_acc_lenient": 1.0,
+        "eot_ms": 298.95511500217253,
+        "wer": 0.0,
+        "model": "assemblyai-stt-3-7-realtime-agent",
+        "error": null
+      },
+      {
+        "id": "cs-it-01@v2",
+        "category": "code_switch",
+        "lang": "it",
+        "reference": "Does buongiorno work in the evening or should I say buonasera?",
+        "hypothesis": "Does buongiorno work in the evening, or should I say buonasera?",
+        "turns": [
+          "Does buongiorno work in the evening, or should I say buonasera?"
+        ],
+        "languages": [
+          "en"
+        ],
+        "n_turns": 1,
+        "false_split": false,
+        "visible_split": false,
+        "term_acc_strict": 1.0,
+        "term_acc_lenient": 1.0,
+        "eot_ms": 296.72565600048983,
+        "wer": 0.0,
+        "model": "assemblyai-stt-3-7-realtime-agent",
+        "error": null
+      },
+      {
+        "id": "cs-pt-01@v0",
+        "category": "code_switch",
+        "lang": "pt",
+        "reference": "What's the difference between obrigado and obrigada?",
+        "hypothesis": "What's the difference between obrigado and obrigada?",
+        "turns": [
+          "What's the difference between obrigado and obrigada?"
+        ],
+        "languages": [
+          "en"
+        ],
+        "n_turns": 1,
+        "false_split": false,
+        "visible_split": false,
+        "term_acc_strict": 1.0,
+        "term_acc_lenient": 1.0,
+        "eot_ms": 416.03679900072166,
+        "wer": 0.0,
+        "model": "assemblyai-stt-3-7-realtime-agent",
+        "error": null
+      },
+      {
+        "id": "cs-pt-01@v1",
+        "category": "code_switch",
+        "lang": "pt",
+        "reference": "What's the difference between obrigado and obrigada?",
+        "hypothesis": "What's the difference between obrigado and obrigada?",
+        "turns": [
+          "What's the difference between obrigado and obrigada?"
+        ],
+        "languages": [
+          "en"
+        ],
+        "n_turns": 1,
+        "false_split": false,
+        "visible_split": false,
+        "term_acc_strict": 1.0,
+        "term_acc_lenient": 1.0,
+        "eot_ms": 376.04004699824145,
+        "wer": 0.0,
+        "model": "assemblyai-stt-3-7-realtime-agent",
+        "error": null
+      },
+      {
+        "id": "cs-pt-01@v2",
+        "category": "code_switch",
+        "lang": "pt",
+        "reference": "What's the difference between obrigado and obrigada?",
+        "hypothesis": "What's the difference between obrigado and obrigada?",
+        "turns": [
+          "What's the difference between obrigado and obrigada?"
+        ],
+        "languages": [
+          "en"
+        ],
+        "n_turns": 1,
+        "false_split": false,
+        "visible_split": false,
+        "term_acc_strict": 1.0,
+        "term_acc_lenient": 1.0,
+        "eot_ms": 380.2786710039072,
+        "wer": 0.0,
+        "model": "assemblyai-stt-3-7-realtime-agent",
+        "error": null
+      }
+    ]
+  }
+}

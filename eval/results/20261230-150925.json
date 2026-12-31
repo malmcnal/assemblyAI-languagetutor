@@ -1,0 +1,687 @@
+{
+  "stt_model": "assemblyai-stt-3-7-realtime-agent",
+  "summary": {
+    "baseline": {
+      "n": 9,
+      "term_acc_strict": 1.0,
+      "term_acc_lenient": 1.0,
+      "false_split_rate": null,
+      "visible_split_rate": null,
+      "eot_p50": 386.69236399800866,
+      "eot_p95": 427.21913540008245,
+      "wer": 0.018518518518518517,
+      "errors": 0
+    },
+    "tuned": {
+      "n": 9,
+      "term_acc_strict": 1.0,
+      "term_acc_lenient": 1.0,
+      "false_split_rate": null,
+      "visible_split_rate": null,
+      "eot_p50": 392.35346400164417,
+      "eot_p95": 427.83298719732556,
+      "wer": 0.018518518518518517,
+      "errors": 0
+    },
+    "tuned+context": {
+      "n": 9,
+      "term_acc_strict": 1.0,
+      "term_acc_lenient": 1.0,
+      "false_split_rate": null,
+      "visible_split_rate": null,
+      "eot_p50": 390.36590500109014,
+      "eot_p95": 445.716746198741,
+      "wer": 0.0,
+      "errors": 0
+    }
+  },
+  "by_category": {
+    "baseline": {
+      "repeat_back": {
+        "n": 9,
+        "term_acc_strict": 1.0,
+        "term_acc_lenient": 1.0,
+        "false_split_rate": null,
+        "visible_split_rate": null,
+        "eot_p50": 386.69236399800866,
+        "eot_p95": 427.21913540008245,
+        "wer": 0.018518518518518517,
+        "errors": 0
+      }
+    },
+    "tuned": {
+      "repeat_back": {
+        "n": 9,
+        "term_acc_strict": 1.0,
+        "term_acc_lenient": 1.0,
+        "false_split_rate": null,
+        "visible_split_rate": null,
+        "eot_p50": 392.35346400164417,
+        "eot_p95": 427.83298719732556,
+        "wer": 0.018518518518518517,
+        "errors": 0
+      }
+    },
+    "tuned+context": {
+      "repeat_back": {
+        "n": 9,
+        "term_acc_strict": 1.0,
+        "term_acc_lenient": 1.0,
+        "false_split_rate": null,
+        "visible_split_rate": null,
+        "eot_p50": 390.36590500109014,
+        "eot_p95": 445.716746198741,
+        "wer": 0.0,
+        "errors": 0
+      }
+    }
+  },
+  "rows": {
+    "baseline": [
+      {
+        "id": "rep-es-01@v0",
+        "category": "repeat_back",
+        "lang": "es",
+        "reference": "¿Dónde está la estación de tren?",
+        "hypothesis": "¿Dónde está la estación de tren?",
+        "turns": [
+          "¿Dónde está la estación de tren?"
+        ],
+        "languages": [
+          "es"
+        ],
+        "n_turns": 1,
+        "false_split": false,
+        "visible_split": false,
+        "term_acc_strict": 1.0,
+        "term_acc_lenient": 1.0,
+        "eot_ms": 348.29122699738946,
+        "wer": 0.0,
+        "model": "assemblyai-stt-3-7-realtime-agent",
+        "error": null
+      },
+      {
+        "id": "rep-es-01@v1",
+        "category": "repeat_back",
+        "lang": "es",
+        "reference": "¿Dónde está la estación de tren?",
+        "hypothesis": "¿Dónde está la estación de tren?",
+        "turns": [
+          "¿Dónde está la estación de tren?"
+        ],
+        "languages": [
+          "es"
+        ],
+        "n_turns": 1,
+        "false_split": false,
+        "visible_split": false,
+        "term_acc_strict": 1.0,
+        "term_acc_lenient": 1.0,
+        "eot_ms": 328.7338879999879,
+        "wer": 0.0,
+        "model": "assemblyai-stt-3-7-realtime-agent",
+        "error": null
+      },
+      {
+        "id": "rep-es-01@v2",
+        "category": "repeat_back",
+        "lang": "es",
+        "reference": "¿Dónde está la estación de tren?",
+        "hypothesis": "¿Dónde está la estación de tren?",
+        "turns": [
+          "¿Dónde está la estación de tren?"
+        ],
+        "languages": [
+          "es"
+        ],
+        "n_turns": 1,
+        "false_split": false,
+        "visible_split": false,
+        "term_acc_strict": 1.0,
+        "term_acc_lenient": 1.0,
+        "eot_ms": 386.69236399800866,
+        "wer": 0.0,
+        "model": "assemblyai-stt-3-7-realtime-agent",
+        "error": null
+      },
+      {
+        "id": "rep-de-01@v0",
+        "category": "repeat_back",
+        "lang": "de",
+        "reference": "Ich hätte gern einen Kaffee, bitte.",
+        "hypothesis": "Ich hätte gerne einen Kaffee, bitte.",
+        "turns": [
+          "Ich hätte gerne einen Kaffee, bitte."
+        ],
+        "languages": [
+          "de"
+        ],
+        "n_turns": 1,
+        "false_split": false,
+        "visible_split": false,
+        "term_acc_strict": 1.0,
+        "term_acc_lenient": 1.0,
+        "eot_ms": 437.49707900133217,
+        "wer": 0.16666666666666666,
+        "model": "assemblyai-stt-3-7-realtime-agent",
+        "error": null
+      },
+      {
+        "id": "rep-de-01@v1",
+        "category": "repeat_back",
+        "lang": "de",
+        "reference": "Ich hätte gern einen Kaffee, bitte.",
+        "hypothesis": "Ich hätte gern einen Kaffee, bitte.",
+        "turns": [
+          "Ich hätte gern einen Kaffee, bitte."
+        ],
+        "languages": [
+          "de"
+        ],
+        "n_turns": 1,
+        "false_split": false,
+        "visible_split": false,
+        "term_acc_strict": 1.0,
+        "term_acc_lenient": 1.0,
+        "eot_ms": 359.41283799911616,
+        "wer": 0.0,
+        "model": "assemblyai-stt-3-7-realtime-agent",
+        "error": null
+      },
+      {
+        "id": "rep-de-01@v2",
+        "category": "repeat_back",
+        "lang": "de",
+        "reference": "Ich hätte gern einen Kaffee, bitte.",
+        "hypothesis": "Ich hätte gern einen Kaffee, bitte.",
+        "turns": [
+          "Ich hätte gern einen Kaffee, bitte."
+        ],
+        "languages": [
+          "de"
+        ],
+        "n_turns": 1,
+        "false_split": false,
+        "visible_split": false,
+        "term_acc_strict": 1.0,
+        "term_acc_lenient": 1.0,
+        "eot_ms": 323.2910689948767,
+        "wer": 0.0,
+        "model": "assemblyai-stt-3-7-realtime-agent",
+        "error": null
+      },
+      {
+        "id": "rep-fr-01@v0",
+        "category": "repeat_back",
+        "lang": "fr",
+        "reference": "Je voudrais un croissant, s'il vous plaît.",
+        "hypothesis": "Je voudrais un croissant. S'il vous plaît.",
+        "turns": [
+          "Je voudrais un croissant.",
+          "S'il vous plaît."
+        ],
+        "languages": [
+          "fr",
+          "fr"
+        ],
+        "n_turns": 2,
+        "false_split": true,
+        "visible_split": false,
+        "term_acc_strict": 1.0,
+        "term_acc_lenient": 1.0,
+        "eot_ms": 411.8022199982079,
+        "wer": 0.0,
+        "model": "assemblyai-stt-3-7-realtime-agent",
+        "error": null
+      },
+      {
+        "id": "rep-fr-01@v1",
+        "category": "repeat_back",
+        "lang": "fr",
+        "reference": "Je voudrais un croissant, s'il vous plaît.",
+        "hypothesis": "Je voudrais un croissant, s'il vous plaît.",
+        "turns": [
+          "Je voudrais un croissant, s'il vous plaît."
+        ],
+        "languages": [
+          "fr"
+        ],
+        "n_turns": 1,
+        "false_split": false,
+        "visible_split": false,
+        "term_acc_strict": 1.0,
+        "term_acc_lenient": 1.0,
+        "eot_ms": 390.1098210008058,
+        "wer": 0.0,
+        "model": "assemblyai-stt-3-7-realtime-agent",
+        "error": null
+      },
+      {
+        "id": "rep-fr-01@v2",
+        "category": "repeat_back",
+        "lang": "fr",
+        "reference": "Je voudrais un croissant, s'il vous plaît.",
+        "hypothesis": "Je voudrais un croissant, s'il vous plaît.",
+        "turns": [
+          "Je voudrais un croissant, s'il vous plaît."
+        ],
+        "languages": [
+          "fr"
+        ],
+        "n_turns": 1,
+        "false_split": false,
+        "visible_split": false,
+        "term_acc_strict": 1.0,
+        "term_acc_lenient": 1.0,
+        "eot_ms": 399.55867400203715,
+        "wer": 0.0,
+        "model": "assemblyai-stt-3-7-realtime-agent",
+        "error": null
+      }
+    ],
+    "tuned": [
+      {
+        "id": "rep-es-01@v0",
+        "category": "repeat_back",
+        "lang": "es",
+        "reference": "¿Dónde está la estación de tren?",
+        "hypothesis": "¿Dónde está la estación de tren?",
+        "turns": [
+          "¿Dónde está la estación de tren?"
+        ],
+        "languages": [
+          "es"
+        ],
+        "n_turns": 1,
+        "false_split": false,
+        "visible_split": false,
+        "term_acc_strict": 1.0,
+        "term_acc_lenient": 1.0,
+        "eot_ms": 345.79245900022215,
+        "wer": 0.0,
+        "model": "assemblyai-stt-3-7-realtime-agent",
+        "error": null
+      },
+      {
+        "id": "rep-es-01@v1",
+        "category": "repeat_back",
+        "lang": "es",
+        "reference": "¿Dónde está la estación de tren?",
+        "hypothesis": "¿Dónde está la estación de tren?",
+        "turns": [
+          "¿Dónde está la estación de tren?"
+        ],
+        "languages": [
+          "es"
+        ],
+        "n_turns": 1,
+        "false_split": false,
+        "visible_split": false,
+        "term_acc_strict": 1.0,
+        "term_acc_lenient": 1.0,
+        "eot_ms": 327.80571799958125,
+        "wer": 0.0,
+        "model": "assemblyai-stt-3-7-realtime-agent",
+        "error": null
+      },
+      {
+        "id": "rep-es-01@v2",
+        "category": "repeat_back",
+        "lang": "es",
+        "reference": "¿Dónde está la estación de tren?",
+        "hypothesis": "¿Dónde está la estación de tren?",
+        "turns": [
+          "¿Dónde está la estación de tren?"
+        ],
+        "languages": [
+          "es"
+        ],
+        "n_turns": 1,
+        "false_split": false,
+        "visible_split": false,
+        "term_acc_strict": 1.0,
+        "term_acc_lenient": 1.0,
+        "eot_ms": 396.60831400033203,
+        "wer": 0.0,
+        "model": "assemblyai-stt-3-7-realtime-agent",
+        "error": null
+      },
+      {
+        "id": "rep-de-01@v0",
+        "category": "repeat_back",
+        "lang": "de",
+        "reference": "Ich hätte gern einen Kaffee, bitte.",
+        "hypothesis": "Ich hätte gerne einen Kaffee, bitte.",
+        "turns": [
+          "Ich hätte gerne einen Kaffee, bitte."
+        ],
+        "languages": [
+          "de"
+        ],
+        "n_turns": 1,
+        "false_split": false,
+        "visible_split": false,
+        "term_acc_strict": 1.0,
+        "term_acc_lenient": 1.0,
+        "eot_ms": 437.5199319983949,
+        "wer": 0.16666666666666666,
+        "model": "assemblyai-stt-3-7-realtime-agent",
+        "error": null
+      },
+      {
+        "id": "rep-de-01@v1",
+        "category": "repeat_back",
+        "lang": "de",
+        "reference": "Ich hätte gern einen Kaffee, bitte.",
+        "hypothesis": "Ich hätte gern einen Kaffee, bitte.",
+        "turns": [
+          "Ich hätte gern einen Kaffee, bitte."
+        ],
+        "languages": [
+          "de"
+        ],
+        "n_turns": 1,
+        "false_split": false,
+        "visible_split": false,
+        "term_acc_strict": 1.0,
+        "term_acc_lenient": 1.0,
+        "eot_ms": 359.16930199891794,
+        "wer": 0.0,
+        "model": "assemblyai-stt-3-7-realtime-agent",
+        "error": null
+      },
+      {
+        "id": "rep-de-01@v2",
+        "category": "repeat_back",
+        "lang": "de",
+        "reference": "Ich hätte gern einen Kaffee, bitte.",
+        "hypothesis": "Ich hätte gern einen Kaffee, bitte.",
+        "turns": [
+          "Ich hätte gern einen Kaffee, bitte."
+        ],
+        "languages": [
+          "de"
+        ],
+        "n_turns": 1,
+        "false_split": false,
+        "visible_split": false,
+        "term_acc_strict": 1.0,
+        "term_acc_lenient": 1.0,
+        "eot_ms": 322.57846699940274,
+        "wer": 0.0,
+        "model": "assemblyai-stt-3-7-realtime-agent",
+        "error": null
+      },
+      {
+        "id": "rep-fr-01@v0",
+        "category": "repeat_back",
+        "lang": "fr",
+        "reference": "Je voudrais un croissant, s'il vous plaît.",
+        "hypothesis": "Je voudrais un croissant. S'il vous plaît.",
+        "turns": [
+          "Je voudrais un croissant.",
+          "S'il vous plaît."
+        ],
+        "languages": [
+          "fr",
+          "fr"
+        ],
+        "n_turns": 2,
+        "false_split": true,
+        "visible_split": false,
+        "term_acc_strict": 1.0,
+        "term_acc_lenient": 1.0,
+        "eot_ms": 413.30256999572157,
+        "wer": 0.0,
+        "model": "assemblyai-stt-3-7-realtime-agent",
+        "error": null
+      },
+      {
+        "id": "rep-fr-01@v1",
+        "category": "repeat_back",
+        "lang": "fr",
+        "reference": "Je voudrais un croissant, s'il vous plaît.",
+        "hypothesis": "Je voudrais un croissant, s'il vous plaît.",
+        "turns": [
+          "Je voudrais un croissant, s'il vous plaît."
+        ],
+        "languages": [
+          "fr"
+        ],
+        "n_turns": 1,
+        "false_split": false,
+        "visible_split": false,
+        "term_acc_strict": 1.0,
+        "term_acc_lenient": 1.0,
+        "eot_ms": 392.35346400164417,
+        "wer": 0.0,
+        "model": "assemblyai-stt-3-7-realtime-agent",
+        "error": null
+      },
+      {
+        "id": "rep-fr-01@v2",
+        "category": "repeat_back",
+        "lang": "fr",
+        "reference": "Je voudrais un croissant, s'il vous plaît.",
+        "hypothesis": "Je voudrais un croissant, s'il vous plaît.",
+        "turns": [
+          "Je voudrais un croissant, s'il vous plaît."
+        ],
+        "languages": [
+          "fr"
+        ],
+        "n_turns": 1,
+        "false_split": false,
+        "visible_split": false,
+        "term_acc_strict": 1.0,
+        "term_acc_lenient": 1.0,
+        "eot_ms": 397.4998539997614,
+        "wer": 0.0,
+        "model": "assemblyai-stt-3-7-realtime-agent",
+        "error": null
+      }
+    ],
+    "tuned+context": [
+      {
+        "id": "rep-es-01@v0",
+        "category": "repeat_back",
+        "lang": "es",
+        "reference": "¿Dónde está la estación de tren?",
+        "hypothesis": "¿Dónde está la estación de tren?",
+        "turns": [
+          "¿Dónde está la estación de tren?"
+        ],
+        "languages": [
+          "es"
+        ],
+        "n_turns": 1,
+        "false_split": false,
+        "visible_split": false,
+        "term_acc_strict": 1.0,
+        "term_acc_lenient": 1.0,
+        "eot_ms": 350.96058799899765,
+        "wer": 0.0,
+        "model": "assemblyai-stt-3-7-realtime-agent",
+        "error": null
+      },
+      {
+        "id": "rep-es-01@v1",
+        "category": "repeat_back",
+        "lang": "es",
+        "reference": "¿Dónde está la estación de tren?",
+        "hypothesis": "¿Dónde está la estación de tren?",
+        "turns": [
+          "¿Dónde está la estación de tren?"
+        ],
+        "languages": [
+          "es"
+        ],
+        "n_turns": 1,
+        "false_split": false,
+        "visible_split": false,
+        "term_acc_strict": 1.0,
+        "term_acc_lenient": 1.0,
+        "eot_ms": 325.5697839995264,
+        "wer": 0.0,
+        "model": "assemblyai-stt-3-7-realtime-agent",
+        "error": null
+      },
+      {
+        "id": "rep-es-01@v2",
+        "category": "repeat_back",
+        "lang": "es",
+        "reference": "¿Dónde está la estación de tren?",
+        "hypothesis": "¿Dónde está la estación de tren?",
+        "turns": [
+          "¿Dónde está la estación de tren?"
+        ],
+        "languages": [
+          "es"
+        ],
+        "n_turns": 1,
+        "false_split": false,
+        "visible_split": false,
+        "term_acc_strict": 1.0,
+        "term_acc_lenient": 1.0,
+        "eot_ms": 391.436097001133,
+        "wer": 0.0,
+        "model": "assemblyai-stt-3-7-realtime-agent",
+        "error": null
+      },
+      {
+        "id": "rep-de-01@v0",
+        "category": "repeat_back",
+        "lang": "de",
+        "reference": "Ich hätte gern einen Kaffee, bitte.",
+        "hypothesis": "Ich hätte gern einen Kaffee, bitte.",
+        "turns": [
+          "Ich hätte gern einen Kaffee, bitte."
+        ],
+        "languages": [
+          "de"
+        ],
+        "n_turns": 1,
+        "false_split": false,
+        "visible_split": false,
+        "term_acc_strict": 1.0,
+        "term_acc_lenient": 1.0,
+        "eot_ms": 468.2230430007621,
+        "wer": 0.0,
+        "model": "assemblyai-stt-3-7-realtime-agent",
+        "error": null
+      },
+      {
+        "id": "rep-de-01@v1",
+        "category": "repeat_back",
+        "lang": "de",
+        "reference": "Ich hätte gern einen Kaffee, bitte.",
+        "hypothesis": "Ich hätte gern einen Kaffee, bitte.",
+        "turns": [
+          "Ich hätte gern einen Kaffee, bitte."
+        ],
+        "languages": [
+          "de"
+        ],
+        "n_turns": 1,
+        "false_split": false,
+        "visible_split": false,
+        "term_acc_strict": 1.0,
+        "term_acc_lenient": 1.0,
+        "eot_ms": 350.9798419981962,
+        "wer": 0.0,
+        "model": "assemblyai-stt-3-7-realtime-agent",
+        "error": null
+      },
+      {
+        "id": "rep-de-01@v2",
+        "category": "repeat_back",
+        "lang": "de",
+        "reference": "Ich hätte gern einen Kaffee, bitte.",
+        "hypothesis": "Ich hätte gern einen Kaffee, bitte.",
+        "turns": [
+          "Ich hätte gern einen Kaffee, bitte."
+        ],
+        "languages": [
+          "de"
+        ],
+        "n_turns": 1,
+        "false_split": false,
+        "visible_split": false,
+        "term_acc_strict": 1.0,
+        "term_acc_lenient": 1.0,
+        "eot_ms": 327.196936996188,
+        "wer": 0.0,
+        "model": "assemblyai-stt-3-7-realtime-agent",
+        "error": null
+      },
+      {
+        "id": "rep-fr-01@v0",
+        "category": "repeat_back",
+        "lang": "fr",
+        "reference": "Je voudrais un croissant, s'il vous plaît.",
+        "hypothesis": "Je voudrais un croissant. S'il vous plaît.",
+        "turns": [
+          "Je voudrais un croissant.",
+          "S'il vous plaît."
+        ],
+        "languages": [
+          "fr",
+          "fr"
+        ],
+        "n_turns": 2,
+        "false_split": true,
+        "visible_split": false,
+        "term_acc_strict": 1.0,
+        "term_acc_lenient": 1.0,
+        "eot_ms": 411.9573009957094,
+        "wer": 0.0,
+        "model": "assemblyai-stt-3-7-realtime-agent",
+        "error": null
+      },
+      {
+        "id": "rep-fr-01@v1",
+        "category": "repeat_back",
+        "lang": "fr",
+        "reference": "Je voudrais un croissant, s'il vous plaît.",
+        "hypothesis": "Je voudrais un croissant, s'il vous plaît.",
+        "turns": [
+          "Je voudrais un croissant, s'il vous plaît."
+        ],
+        "languages": [
+          "fr"
+        ],
+        "n_turns": 1,
+        "false_split": false,
+        "visible_split": false,
+        "term_acc_strict": 1.0,
+        "term_acc_lenient": 1.0,
+        "eot_ms": 390.36590500109014,
+        "wer": 0.0,
+        "model": "assemblyai-stt-3-7-realtime-agent",
+        "error": null
+      },
+      {
+        "id": "rep-fr-01@v2",
+        "category": "repeat_back",
+        "lang": "fr",
+        "reference": "Je voudrais un croissant, s'il vous plaît.",
+        "hypothesis": "Je voudrais un croissant, s'il vous plaît.",
+        "turns": [
+          "Je voudrais un croissant, s'il vous plaît."
+        ],
+        "languages": [
+          "fr"
+        ],
+        "n_turns": 1,
+        "false_split": false,
+        "visible_split": false,
+        "term_acc_strict": 1.0,
+        "term_acc_lenient": 1.0,
+        "eot_ms": 400.31183999963105,
+        "wer": 0.0,
+        "model": "assemblyai-stt-3-7-realtime-agent",
+        "error": null
+      }
+    ]
+  }
+}

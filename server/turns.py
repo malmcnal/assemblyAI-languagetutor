@@ -1,13 +1,13 @@
 """Is this 'final' turn actually a learner trailing off mid-question?
 
-Learners pause while searching for a word, and the STT's end-of-turn can fire during that
-pause. But the formatted transcript usually marks the hesitation itself ("How do I say...",
-"What's the German word for, um,"). When the turn ends like that, the agent holds instead
-of answering.
+Found by the eval, not assumed: on thinking-pause cases the STT's semantic end-of-turn fires
+during the pause regardless of max_turn_silence, but the formatted transcript usually marks
+the hesitation itself ("How do I say...", "What's the German word for, um,"). When the turn
+ends like that, the agent holds instead of answering.
 
-This is a hand-written rule, so it will be tuned to whatever cases it was written against.
-On the customer's real audio I'd replace it with a small classifier or a cheap LLM check,
-and measure false holds (complete questions we wrongly waited on) as well as false splits.
+This is a hand-written rule tuned on our own cases, so it's overfit by construction. On the
+customer's real audio I'd replace it with a small classifier or a cheap LLM check, and
+measure false holds (complete questions we wrongly waited on) as well as false splits.
 """
 import re
 

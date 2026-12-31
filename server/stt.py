@@ -1,6 +1,7 @@
 """Thin async client for AssemblyAI Streaming STT v3.
 
-Audio goes up as raw PCM16 binary frames; we read Begin / SpeechStarted /
+Shared by the live agent and the eval harness so both exercise exactly the same
+configuration. Audio goes up as raw PCM16 binary frames; we read Begin / SpeechStarted /
 Turn / Termination events and hand them to a callback.
 """
 import asyncio

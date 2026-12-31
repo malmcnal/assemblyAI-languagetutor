@@ -1,4 +1,4 @@
-"""All tunables live here so every part of the agent shares one source of truth."""
+"""All tunables live here so the eval harness and the live agent share one source of truth."""
 import os
 
 from dotenv import load_dotenv
@@ -9,6 +9,7 @@ API_KEY = os.environ.get("ASSEMBLYAI_API_KEY", "")
 
 STT_URL = os.environ.get("AAI_STT_URL", "wss://streaming.assemblyai.com/v3/ws")
 TTS_URL = os.environ.get("AAI_TTS_URL", "wss://tts.us.assemblyai.com/v1/ws")
+TTS_HTTP_URL = os.environ.get("AAI_TTS_HTTP_URL", "https://tts.us.assemblyai.com/v1/speech")
 LLM_URL = os.environ.get("AAI_LLM_URL", "https://llmgw.us.assemblyai.com/v1/chat/completions")
 
 STT_MODEL = os.environ.get("STT_MODEL", "assemblyai-stt-3-7-realtime-agent")
@@ -16,14 +17,17 @@ LLM_MODEL = os.environ.get("LLM_MODEL", "gemma-4-31b")
 TTS_SAMPLE_RATE = 24000
 
 # Turn detection. Learners pause mid-sentence while they search for a word
-# ("How do I say... um... 'umbrella'?"). The obvious fix is a longer max_turn_silence, but
-# that makes every ordinary question wait for the longer ceiling too. Instead we keep STT
-# fast and handle pauses one layer up, in the agent (agent.py):
+# ("How do I say... um... 'umbrella'?"). First instinct was to raise max_turn_silence
+# (1280 -> 2400 ms). The eval says no: it fixed 1 of 4 pause cases but pushed p95
+# end-of-turn from ~1.5 s to ~2.6 s, because many ordinary questions end on the silence
+# ceiling, not the semantic check. So we keep the balanced preset and fix pauses one layer
+# up, in two ways (agent.py):
 #  - HOLD: if a final turn looks unfinished ("How do I say...", "word for, um,"), wait up to
 #    HOLD_S for the learner to continue instead of answering a half-question (server/turns.py).
 #  - MERGE: if the learner resumes before the tutor has said much, cancel and answer the
 #    combined question.
-# With pauses handled there, the fastest preset (min_latency, max 640 ms) is affordable.
+# With those in place, min_latency (max 640 ms) beat balanced in the eval: p95 end-of-turn
+# 821 ms vs 1540 ms with no additional splits.
 STT_MODE = os.environ.get("STT_MODE", "min_latency")
 # Unset = use the mode's preset (min_latency: 128 / 640 ms).
 MIN_TURN_SILENCE_MS = int(os.environ["MIN_TURN_SILENCE_MS"]) if os.environ.get("MIN_TURN_SILENCE_MS") else None

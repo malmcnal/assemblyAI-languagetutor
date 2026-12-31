@@ -1,0 +1,1350 @@
+{
+  "stt_model": "assemblyai-stt-3-7-realtime-agent",
+  "summary": {
+    "tuned": {
+      "n": 17,
+      "term_acc_strict": 1.0,
+      "term_acc_lenient": 1.0,
+      "false_split_rate": 1.0,
+      "visible_split_rate": 0.8333333333333334,
+      "eot_p50": 409.3874690006487,
+      "eot_p95": 1540.4539215014665,
+      "wer": 0.02287581699346405,
+      "errors": 0
+    },
+    "min_latency": {
+      "n": 17,
+      "term_acc_strict": 1.0,
+      "term_acc_lenient": 1.0,
+      "false_split_rate": 1.0,
+      "visible_split_rate": 0.8333333333333334,
+      "eot_p50": 410.41627999948105,
+      "eot_p95": 820.9084179998172,
+      "wer": 0.02287581699346405,
+      "errors": 0
+    },
+    "long_silence": {
+      "n": 17,
+      "term_acc_strict": 1.0,
+      "term_acc_lenient": 1.0,
+      "false_split_rate": 1.0,
+      "visible_split_rate": 0.8333333333333334,
+      "eot_p50": 408.51723400191986,
+      "eot_p95": 2649.8222110003553,
+      "wer": 0.02287581699346405,
+      "errors": 0
+    }
+  },
+  "by_category": {
+    "tuned": {
+      "ask_en": {
+        "n": 3,
+        "term_acc_strict": 1.0,
+        "term_acc_lenient": 1.0,
+        "false_split_rate": null,
+        "visible_split_rate": null,
+        "eot_p50": 1463.966043003893,
+        "eot_p95": 1511.440358099935,
+        "wer": 0.0,
+        "errors": 0
+      },
+      "code_switch": {
+        "n": 5,
+        "term_acc_strict": 1.0,
+        "term_acc_lenient": 1.0,
+        "false_split_rate": null,
+        "visible_split_rate": null,
+        "eot_p50": 409.3874690006487,
+        "eot_p95": 1548.4539478027727,
+        "wer": 0.0,
+        "errors": 0
+      },
+      "repeat_back": {
+        "n": 3,
+        "term_acc_strict": 1.0,
+        "term_acc_lenient": 1.0,
+        "false_split_rate": null,
+        "visible_split_rate": null,
+        "eot_p50": 391.1220600020897,
+        "eot_p95": 433.5901763992297,
+        "wer": 0.05555555555555555,
+        "errors": 0
+      },
+      "thinking_pause": {
+        "n": 6,
+        "term_acc_strict": 1.0,
+        "term_acc_lenient": 1.0,
+        "false_split_rate": 1.0,
+        "visible_split_rate": 0.8333333333333334,
+        "eot_p50": null,
+        "eot_p95": null,
+        "wer": 0.037037037037037035,
+        "errors": 0
+      }
+    },
+    "min_latency": {
+      "ask_en": {
+        "n": 3,
+        "term_acc_strict": 1.0,
+        "term_acc_lenient": 1.0,
+        "false_split_rate": null,
+        "visible_split_rate": null,
+        "eot_p50": 768.7146840034984,
+        "eot_p95": 814.5188987993606,
+        "wer": 0.0,
+        "errors": 0
+      },
+      "code_switch": {
+        "n": 5,
+        "term_acc_strict": 1.0,
+        "term_acc_lenient": 1.0,
+        "false_split_rate": null,
+        "visible_split_rate": null,
+        "eot_p50": 410.41627999948105,
+        "eot_p95": 815.8845312005724,
+        "wer": 0.0,
+        "errors": 0
+      },
+      "repeat_back": {
+        "n": 3,
+        "term_acc_strict": 1.0,
+        "term_acc_lenient": 1.0,
+        "false_split_rate": null,
+        "visible_split_rate": null,
+        "eot_p50": 394.16158400126733,
+        "eot_p95": 425.54036840119807,
+        "wer": 0.05555555555555555,
+        "errors": 0
+      },
+      "thinking_pause": {
+        "n": 6,
+        "term_acc_strict": 1.0,
+        "term_acc_lenient": 1.0,
+        "false_split_rate": 1.0,
+        "visible_split_rate": 0.8333333333333334,
+        "eot_p50": null,
+        "eot_p95": null,
+        "wer": 0.037037037037037035,
+        "errors": 0
+      }
+    },
+    "long_silence": {
+      "ask_en": {
+        "n": 3,
+        "term_acc_strict": 1.0,
+        "term_acc_lenient": 1.0,
+        "false_split_rate": null,
+        "visible_split_rate": null,
+        "eot_p50": 2559.5955360040534,
+        "eot_p95": 2625.50756700075,
+        "wer": 0.0,
+        "errors": 0
+      },
+      "code_switch": {
+        "n": 5,
+        "term_acc_strict": 1.0,
+        "term_acc_lenient": 1.0,
+        "false_split_rate": null,
+        "visible_split_rate": null,
+        "eot_p50": 408.51723400191986,
+        "eot_p95": 2652.966245200514,
+        "wer": 0.0,
+        "errors": 0
+      },
+      "repeat_back": {
+        "n": 3,
+        "term_acc_strict": 1.0,
+        "term_acc_lenient": 1.0,
+        "false_split_rate": null,
+        "visible_split_rate": null,
+        "eot_p50": 388.48185000097146,
+        "eot_p95": 427.80507569950714,
+        "wer": 0.05555555555555555,
+        "errors": 0
+      },
+      "thinking_pause": {
+        "n": 6,
+        "term_acc_strict": 1.0,
+        "term_acc_lenient": 1.0,
+        "false_split_rate": 1.0,
+        "visible_split_rate": 0.8333333333333334,
+        "eot_p50": null,
+        "eot_p95": null,
+        "wer": 0.037037037037037035,
+        "errors": 0
+      }
+    }
+  },
+  "rows": {
+    "tuned": [
+      {
+        "id": "q-es-01",
+        "category": "ask_en",
+        "lang": "es",
+        "reference": "How do I say where is the train station in Spanish?",
+        "hypothesis": "How do I say, where is the train station in Spanish?",
+        "turns": [
+          "How do I say, where is the train station in Spanish?"
+        ],
+        "languages": [
+          "en"
+        ],
+        "n_turns": 1,
+        "false_split": false,
+        "visible_split": false,
+        "term_acc_strict": 1.0,
+        "term_acc_lenient": 1.0,
+        "eot_ms": 1463.966043003893,
+        "wer": 0.0,
+        "model": "assemblyai-stt-3-7-realtime-agent",
+        "error": null
+      },
+      {
+        "id": "q-de-01",
+        "category": "ask_en",
+        "lang": "de",
+        "reference": "How do you say I would like a coffee please in German?",
+        "hypothesis": "How do you say I would like a coffee, please in German?",
+        "turns": [
+          "How do you say I would like a coffee, please in German?"
+        ],
+        "languages": [
+          "en"
+        ],
+        "n_turns": 1,
+        "false_split": false,
+        "visible_split": false,
+        "term_acc_strict": 1.0,
+        "term_acc_lenient": 1.0,
+        "eot_ms": 1516.7152819994953,
+        "wer": 0.0,
+        "model": "assemblyai-stt-3-7-realtime-agent",
+        "error": null
+      },
+      {
+        "id": "q-fr-01",
+        "category": "ask_en",
+        "lang": "fr",
+        "reference": "What's the French word for butterfly?",
+        "hypothesis": "What's the French word for butterfly?",
+        "turns": [
+          "What's the French word for butterfly?"
+        ],
+        "languages": [
+          "en"
+        ],
+        "n_turns": 1,
+        "false_split": false,
+        "visible_split": false,
+        "term_acc_strict": 1.0,
+        "term_acc_lenient": 1.0,
+        "eot_ms": 359.13439199794084,
+        "wer": 0.0,
+        "model": "assemblyai-stt-3-7-realtime-agent",
+        "error": null
+      },
+      {
+        "id": "cs-es-01",
+        "category": "code_switch",
+        "lang": "es",
+        "reference": "What does mariposa mean in English?",
+        "hypothesis": "What does mariposa mean? In English.",
+        "turns": [
+          "What does mariposa mean?",
+          "In English."
+        ],
+        "languages": [
+          "en",
+          "en"
+        ],
+        "n_turns": 2,
+        "false_split": true,
+        "visible_split": false,
+        "term_acc_strict": 1.0,
+        "term_acc_lenient": 1.0,
+        "eot_ms": 409.3874690006487,
+        "wer": 0.0,
+        "model": "assemblyai-stt-3-7-realtime-agent",
+        "error": null
+      },
+      {
+        "id": "cs-de-01",
+        "category": "code_switch",
+        "lang": "de",
+        "reference": "Is it der Schmetterling or die Schmetterling?",
+        "hypothesis": "Is it der Schmetterling or die Schmetterling?",
+        "turns": [
+          "Is it der Schmetterling or die Schmetterling?"
+        ],
+        "languages": [
+          "de"
+        ],
+        "n_turns": 1,
+        "false_split": false,
+        "visible_split": false,
+        "term_acc_strict": 1.0,
+        "term_acc_lenient": 1.0,
+        "eot_ms": 1485.4994950001128,
+        "wer": 0.0,
+        "model": "assemblyai-stt-3-7-realtime-agent",
+        "error": null
+      },
+      {
+        "id": "cs-fr-01",
+        "category": "code_switch",
+        "lang": "fr",
+        "reference": "When do I use je voudrais instead of je veux?",
+        "hypothesis": "When do I use je voudrais instead of je veux?",
+        "turns": [
+          "When do I use je voudrais instead of je veux?"
+        ],
+        "languages": [
+          "fr"
+        ],
+        "n_turns": 1,
+        "false_split": false,
+        "visible_split": false,
+        "term_acc_strict": 1.0,
+        "term_acc_lenient": 1.0,
+        "eot_ms": 343.26997399693937,
+        "wer": 0.0,
+        "model": "assemblyai-stt-3-7-realtime-agent",
+        "error": null
+      },
+      {
+        "id": "cs-it-01",
+        "category": "code_switch",
+        "lang": "it",
+        "reference": "Does buongiorno work in the evening or should I say buonasera?",
+        "hypothesis": "Does buongiorno work in the evening, or should I say buonasera?",
+        "turns": [
+          "Does buongiorno work in the evening, or should I say buonasera?"
+        ],
+        "languages": [
+          "en"
+        ],
+        "n_turns": 1,
+        "false_split": false,
+        "visible_split": false,
+        "term_acc_strict": 1.0,
+        "term_acc_lenient": 1.0,
+        "eot_ms": 1564.1925610034377,
+        "wer": 0.0,
+        "model": "assemblyai-stt-3-7-realtime-agent",
+        "error": null
+      },
+      {
+        "id": "cs-pt-01",
+        "category": "code_switch",
+        "lang": "pt",
+        "reference": "What's the difference between obrigado and obrigada?",
+        "hypothesis": "What's the difference between obrigado and obrigada?",
+        "turns": [
+          "What's the difference between obrigado and obrigada?"
+        ],
+        "languages": [
+          "en"
+        ],
+        "n_turns": 1,
+        "false_split": false,
+        "visible_split": false,
+        "term_acc_strict": 1.0,
+        "term_acc_lenient": 1.0,
+        "eot_ms": 376.4597139961552,
+        "wer": 0.0,
+        "model": "assemblyai-stt-3-7-realtime-agent",
+        "error": null
+      },
+      {
+        "id": "rep-es-01",
+        "category": "repeat_back",
+        "lang": "es",
+        "reference": "¿Dónde está la estación de tren?",
+        "hypothesis": "¿Dónde está la estación de tren?",
+        "turns": [
+          "¿Dónde está la estación de tren?"
+        ],
+        "languages": [
+          "es"
+        ],
+        "n_turns": 1,
+        "false_split": false,
+        "visible_split": false,
+        "term_acc_strict": 1.0,
+        "term_acc_lenient": 1.0,
+        "eot_ms": 389.4149509978888,
+        "wer": 0.0,
+        "model": "assemblyai-stt-3-7-realtime-agent",
+        "error": null
+      },
+      {
+        "id": "rep-de-01",
+        "category": "repeat_back",
+        "lang": "de",
+        "reference": "Ich hätte gern einen Kaffee, bitte.",
+        "hypothesis": "Ich hätte gerne einen Kaffee, bitte.",
+        "turns": [
+          "Ich hätte gerne einen Kaffee, bitte."
+        ],
+        "languages": [
+          "de"
+        ],
+        "n_turns": 1,
+        "false_split": false,
+        "visible_split": false,
+        "term_acc_strict": 1.0,
+        "term_acc_lenient": 1.0,
+        "eot_ms": 438.3088559989119,
+        "wer": 0.16666666666666666,
+        "model": "assemblyai-stt-3-7-realtime-agent",
+        "error": null
+      },
+      {
+        "id": "rep-fr-01",
+        "category": "repeat_back",
+        "lang": "fr",
+        "reference": "Je voudrais un croissant, s'il vous plaît.",
+        "hypothesis": "Je voudrais un croissant, s'il vous plaît.",
+        "turns": [
+          "Je voudrais un croissant, s'il vous plaît."
+        ],
+        "languages": [
+          "fr"
+        ],
+        "n_turns": 1,
+        "false_split": false,
+        "visible_split": false,
+        "term_acc_strict": 1.0,
+        "term_acc_lenient": 1.0,
+        "eot_ms": 391.1220600020897,
+        "wer": 0.0,
+        "model": "assemblyai-stt-3-7-realtime-agent",
+        "error": null
+      },
+      {
+        "id": "pause-es-01",
+        "category": "thinking_pause",
+        "lang": "es",
+        "reference": "How do I say I'm allergic to peanuts in Spanish?",
+        "hypothesis": "How do I say... I'm allergic to peanuts in Spanish?",
+        "turns": [
+          "How do I say...",
+          "I'm allergic to peanuts in Spanish?"
+        ],
+        "languages": [
+          "en",
+          "en"
+        ],
+        "n_turns": 2,
+        "false_split": true,
+        "visible_split": true,
+        "term_acc_strict": 1.0,
+        "term_acc_lenient": 1.0,
+        "eot_ms": 1489.3670570018003,
+        "wer": 0.0,
+        "model": "assemblyai-stt-3-7-realtime-agent",
+        "error": null
+      },
+      {
+        "id": "pause-de-01",
+        "category": "thinking_pause",
+        "lang": "de",
+        "reference": "What's the German word for umbrella?",
+        "hypothesis": "What's the German word for...? Umbrella?",
+        "turns": [
+          "What's the German word for...?",
+          "Umbrella?"
+        ],
+        "languages": [
+          "en",
+          "en"
+        ],
+        "n_turns": 2,
+        "false_split": true,
+        "visible_split": true,
+        "term_acc_strict": 1.0,
+        "term_acc_lenient": 1.0,
+        "eot_ms": 325.1737649952702,
+        "wer": 0.0,
+        "model": "assemblyai-stt-3-7-realtime-agent",
+        "error": null
+      },
+      {
+        "id": "pause-fr-01",
+        "category": "thinking_pause",
+        "lang": "fr",
+        "reference": "Is it le or la for the word voiture?",
+        "hypothesis": "Is it lee or law? For the word voiture?",
+        "turns": [
+          "Is it lee or law?",
+          "For the word voiture?"
+        ],
+        "languages": [
+          "en",
+          "fr"
+        ],
+        "n_turns": 2,
+        "false_split": true,
+        "visible_split": false,
+        "term_acc_strict": 1.0,
+        "term_acc_lenient": 1.0,
+        "eot_ms": 390.01978100350243,
+        "wer": 0.2222222222222222,
+        "model": "assemblyai-stt-3-7-realtime-agent",
+        "error": null
+      },
+      {
+        "id": "pause-it-01",
+        "category": "thinking_pause",
+        "lang": "it",
+        "reference": "Can you tell me how to say um I'm lost in Italian?",
+        "hypothesis": "Can you tell me how to say um? I'm lost in Italian.",
+        "turns": [
+          "Can you tell me how to say um?",
+          "I'm lost in Italian."
+        ],
+        "languages": [
+          "en",
+          "en"
+        ],
+        "n_turns": 2,
+        "false_split": true,
+        "visible_split": true,
+        "term_acc_strict": 1.0,
+        "term_acc_lenient": 1.0,
+        "eot_ms": 1409.9280229966098,
+        "wer": 0.0,
+        "model": "assemblyai-stt-3-7-realtime-agent",
+        "error": null
+      },
+      {
+        "id": "pause-es-02",
+        "category": "thinking_pause",
+        "lang": "es",
+        "reference": "How do you say my suitcase is lost in Spanish?",
+        "hypothesis": "How do you say... My suitcase is lost in Spanish.",
+        "turns": [
+          "How do you say...",
+          "My suitcase is lost in Spanish."
+        ],
+        "languages": [
+          "en",
+          "en"
+        ],
+        "n_turns": 2,
+        "false_split": true,
+        "visible_split": true,
+        "term_acc_strict": 1.0,
+        "term_acc_lenient": 1.0,
+        "eot_ms": 1461.8644840011257,
+        "wer": 0.0,
+        "model": "assemblyai-stt-3-7-realtime-agent",
+        "error": null
+      },
+      {
+        "id": "pause-de-02",
+        "category": "thinking_pause",
+        "lang": "de",
+        "reference": "What's the German word for, um, receipt?",
+        "hypothesis": "What's the German word for, um, Receipt?",
+        "turns": [
+          "What's the German word for, um,",
+          "Receipt?"
+        ],
+        "languages": [
+          "en",
+          "en"
+        ],
+        "n_turns": 2,
+        "false_split": true,
+        "visible_split": true,
+        "term_acc_strict": 1.0,
+        "term_acc_lenient": 1.0,
+        "eot_ms": 312.75846299831755,
+        "wer": 0.0,
+        "model": "assemblyai-stt-3-7-realtime-agent",
+        "error": null
+      }
+    ],
+    "min_latency": [
+      {
+        "id": "q-es-01",
+        "category": "ask_en",
+        "lang": "es",
+        "reference": "How do I say where is the train station in Spanish?",
+        "hypothesis": "How do I say, where is the train station in Spanish?",
+        "turns": [
+          "How do I say, where is the train station in Spanish?"
+        ],
+        "languages": [
+          "en"
+        ],
+        "n_turns": 1,
+        "false_split": false,
+        "visible_split": false,
+        "term_acc_strict": 1.0,
+        "term_acc_lenient": 1.0,
+        "eot_ms": 768.7146840034984,
+        "wer": 0.0,
+        "model": "assemblyai-stt-3-7-realtime-agent",
+        "error": null
+      },
+      {
+        "id": "q-de-01",
+        "category": "ask_en",
+        "lang": "de",
+        "reference": "How do you say I would like a coffee please in German?",
+        "hypothesis": "How do you say I would like a coffee, please in German?",
+        "turns": [
+          "How do you say I would like a coffee, please in German?"
+        ],
+        "languages": [
+          "en"
+        ],
+        "n_turns": 1,
+        "false_split": false,
+        "visible_split": false,
+        "term_acc_strict": 1.0,
+        "term_acc_lenient": 1.0,
+        "eot_ms": 819.6082559989009,
+        "wer": 0.0,
+        "model": "assemblyai-stt-3-7-realtime-agent",
+        "error": null
+      },
+      {
+        "id": "q-fr-01",
+        "category": "ask_en",
+        "lang": "fr",
+        "reference": "What's the French word for butterfly?",
+        "hypothesis": "What's the French word for butterfly?",
+        "turns": [
+          "What's the French word for butterfly?"
+        ],
+        "languages": [
+          "en"
+        ],
+        "n_turns": 1,
+        "false_split": false,
+        "visible_split": false,
+        "term_acc_strict": 1.0,
+        "term_acc_lenient": 1.0,
+        "eot_ms": 354.4939710009203,
+        "wer": 0.0,
+        "model": "assemblyai-stt-3-7-realtime-agent",
+        "error": null
+      },
+      {
+        "id": "cs-es-01",
+        "category": "code_switch",
+        "lang": "es",
+        "reference": "What does mariposa mean in English?",
+        "hypothesis": "What does mariposa mean? In English.",
+        "turns": [
+          "What does mariposa mean?",
+          "In English."
+        ],
+        "languages": [
+          "en",
+          "en"
+        ],
+        "n_turns": 2,
+        "false_split": true,
+        "visible_split": false,
+        "term_acc_strict": 1.0,
+        "term_acc_lenient": 1.0,
+        "eot_ms": 410.41627999948105,
+        "wer": 0.0,
+        "model": "assemblyai-stt-3-7-realtime-agent",
+        "error": null
+      },
+      {
+        "id": "cs-de-01",
+        "category": "code_switch",
+        "lang": "de",
+        "reference": "Is it der Schmetterling or die Schmetterling?",
+        "hypothesis": "Is it der Schmetterling or die Schmetterling?",
+        "turns": [
+          "Is it der Schmetterling or die Schmetterling?"
+        ],
+        "languages": [
+          "de"
+        ],
+        "n_turns": 1,
+        "false_split": false,
+        "visible_split": false,
+        "term_acc_strict": 1.0,
+        "term_acc_lenient": 1.0,
+        "eot_ms": 790.588335999928,
+        "wer": 0.0,
+        "model": "assemblyai-stt-3-7-realtime-agent",
+        "error": null
+      },
+      {
+        "id": "cs-fr-01",
+        "category": "code_switch",
+        "lang": "fr",
+        "reference": "When do I use je voudrais instead of je veux?",
+        "hypothesis": "When do I use je voudrais instead of je veux?",
+        "turns": [
+          "When do I use je voudrais instead of je veux?"
+        ],
+        "languages": [
+          "fr"
+        ],
+        "n_turns": 1,
+        "false_split": false,
+        "visible_split": false,
+        "term_acc_strict": 1.0,
+        "term_acc_lenient": 1.0,
+        "eot_ms": 350.0747260004573,
+        "wer": 0.0,
+        "model": "assemblyai-stt-3-7-realtime-agent",
+        "error": null
+      },
+      {
+        "id": "cs-it-01",
+        "category": "code_switch",
+        "lang": "it",
+        "reference": "Does buongiorno work in the evening or should I say buonasera?",
+        "hypothesis": "Does buongiorno work in the evening, or should I say buonasera?",
+        "turns": [
+          "Does buongiorno work in the evening, or should I say buonasera?"
+        ],
+        "languages": [
+          "en"
+        ],
+        "n_turns": 1,
+        "false_split": false,
+        "visible_split": false,
+        "term_acc_strict": 1.0,
+        "term_acc_lenient": 1.0,
+        "eot_ms": 822.2085800007335,
+        "wer": 0.0,
+        "model": "assemblyai-stt-3-7-realtime-agent",
+        "error": null
+      },
+      {
+        "id": "cs-pt-01",
+        "category": "code_switch",
+        "lang": "pt",
+        "reference": "What's the difference between obrigado and obrigada?",
+        "hypothesis": "What's the difference between obrigado and obrigada?",
+        "turns": [
+          "What's the difference between obrigado and obrigada?"
+        ],
+        "languages": [
+          "en"
+        ],
+        "n_turns": 1,
+        "false_split": false,
+        "visible_split": false,
+        "term_acc_strict": 1.0,
+        "term_acc_lenient": 1.0,
+        "eot_ms": 379.73069099825807,
+        "wer": 0.0,
+        "model": "assemblyai-stt-3-7-realtime-agent",
+        "error": null
+      },
+      {
+        "id": "rep-es-01",
+        "category": "repeat_back",
+        "lang": "es",
+        "reference": "¿Dónde está la estación de tren?",
+        "hypothesis": "¿Dónde está la estación de tren?",
+        "turns": [
+          "¿Dónde está la estación de tren?"
+        ],
+        "languages": [
+          "es"
+        ],
+        "n_turns": 1,
+        "false_split": false,
+        "visible_split": false,
+        "term_acc_strict": 1.0,
+        "term_acc_lenient": 1.0,
+        "eot_ms": 386.26628900237847,
+        "wer": 0.0,
+        "model": "assemblyai-stt-3-7-realtime-agent",
+        "error": null
+      },
+      {
+        "id": "rep-de-01",
+        "category": "repeat_back",
+        "lang": "de",
+        "reference": "Ich hätte gern einen Kaffee, bitte.",
+        "hypothesis": "Ich hätte gerne einen Kaffee, bitte.",
+        "turns": [
+          "Ich hätte gerne einen Kaffee, bitte."
+        ],
+        "languages": [
+          "de"
+        ],
+        "n_turns": 1,
+        "false_split": false,
+        "visible_split": false,
+        "term_acc_strict": 1.0,
+        "term_acc_lenient": 1.0,
+        "eot_ms": 429.02690000119037,
+        "wer": 0.16666666666666666,
+        "model": "assemblyai-stt-3-7-realtime-agent",
+        "error": null
+      },
+      {
+        "id": "rep-fr-01",
+        "category": "repeat_back",
+        "lang": "fr",
+        "reference": "Je voudrais un croissant, s'il vous plaît.",
+        "hypothesis": "Je voudrais un croissant, s'il vous plaît.",
+        "turns": [
+          "Je voudrais un croissant, s'il vous plaît."
+        ],
+        "languages": [
+          "fr"
+        ],
+        "n_turns": 1,
+        "false_split": false,
+        "visible_split": false,
+        "term_acc_strict": 1.0,
+        "term_acc_lenient": 1.0,
+        "eot_ms": 394.16158400126733,
+        "wer": 0.0,
+        "model": "assemblyai-stt-3-7-realtime-agent",
+        "error": null
+      },
+      {
+        "id": "pause-es-01",
+        "category": "thinking_pause",
+        "lang": "es",
+        "reference": "How do I say I'm allergic to peanuts in Spanish?",
+        "hypothesis": "How do I say... I'm allergic to peanuts in Spanish?",
+        "turns": [
+          "How do I say...",
+          "I'm allergic to peanuts in Spanish?"
+        ],
+        "languages": [
+          "en",
+          "en"
+        ],
+        "n_turns": 2,
+        "false_split": true,
+        "visible_split": true,
+        "term_acc_strict": 1.0,
+        "term_acc_lenient": 1.0,
+        "eot_ms": 875.5771430005552,
+        "wer": 0.0,
+        "model": "assemblyai-stt-3-7-realtime-agent",
+        "error": null
+      },
+      {
+        "id": "pause-de-01",
+        "category": "thinking_pause",
+        "lang": "de",
+        "reference": "What's the German word for umbrella?",
+        "hypothesis": "What's the German word for...? Umbrella?",
+        "turns": [
+          "What's the German word for...?",
+          "Umbrella?"
+        ],
+        "languages": [
+          "en",
+          "en"
+        ],
+        "n_turns": 2,
+        "false_split": true,
+        "visible_split": true,
+        "term_acc_strict": 1.0,
+        "term_acc_lenient": 1.0,
+        "eot_ms": 330.43232299678493,
+        "wer": 0.0,
+        "model": "assemblyai-stt-3-7-realtime-agent",
+        "error": null
+      },
+      {
+        "id": "pause-fr-01",
+        "category": "thinking_pause",
+        "lang": "fr",
+        "reference": "Is it le or la for the word voiture?",
+        "hypothesis": "Is it lee or law? For the word voiture?",
+        "turns": [
+          "Is it lee or law?",
+          "For the word voiture?"
+        ],
+        "languages": [
+          "en",
+          "fr"
+        ],
+        "n_turns": 2,
+        "false_split": true,
+        "visible_split": false,
+        "term_acc_strict": 1.0,
+        "term_acc_lenient": 1.0,
+        "eot_ms": 384.73756999883335,
+        "wer": 0.2222222222222222,
+        "model": "assemblyai-stt-3-7-realtime-agent",
+        "error": null
+      },
+      {
+        "id": "pause-it-01",
+        "category": "thinking_pause",
+        "lang": "it",
+        "reference": "Can you tell me how to say um I'm lost in Italian?",
+        "hypothesis": "Can you tell me how to say um? I'm lost in Italian.",
+        "turns": [
+          "Can you tell me how to say um?",
+          "I'm lost in Italian."
+        ],
+        "languages": [
+          "en",
+          "en"
+        ],
+        "n_turns": 2,
+        "false_split": true,
+        "visible_split": true,
+        "term_acc_strict": 1.0,
+        "term_acc_lenient": 1.0,
+        "eot_ms": 706.2462459980452,
+        "wer": 0.0,
+        "model": "assemblyai-stt-3-7-realtime-agent",
+        "error": null
+      },
+      {
+        "id": "pause-es-02",
+        "category": "thinking_pause",
+        "lang": "es",
+        "reference": "How do you say my suitcase is lost in Spanish?",
+        "hypothesis": "How do you say... My suitcase is lost in Spanish.",
+        "turns": [
+          "How do you say...",
+          "My suitcase is lost in Spanish."
+        ],
+        "languages": [
+          "en",
+          "en"
+        ],
+        "n_turns": 2,
+        "false_split": true,
+        "visible_split": true,
+        "term_acc_strict": 1.0,
+        "term_acc_lenient": 1.0,
+        "eot_ms": 841.7177769988484,
+        "wer": 0.0,
+        "model": "assemblyai-stt-3-7-realtime-agent",
+        "error": null
+      },
+      {
+        "id": "pause-de-02",
+        "category": "thinking_pause",
+        "lang": "de",
+        "reference": "What's the German word for, um, receipt?",
+        "hypothesis": "What's the German word for, um, Receipt?",
+        "turns": [
+          "What's the German word for, um,",
+          "Receipt?"
+        ],
+        "languages": [
+          "en",
+          "en"
+        ],
+        "n_turns": 2,
+        "false_split": true,
+        "visible_split": true,
+        "term_acc_strict": 1.0,
+        "term_acc_lenient": 1.0,
+        "eot_ms": 325.8201119970181,
+        "wer": 0.0,
+        "model": "assemblyai-stt-3-7-realtime-agent",
+        "error": null
+      }
+    ],
+    "long_silence": [
+      {
+        "id": "q-es-01",
+        "category": "ask_en",
+        "lang": "es",
+        "reference": "How do I say where is the train station in Spanish?",
+        "hypothesis": "How do I say, where is the train station in Spanish?",
+        "turns": [
+          "How do I say, where is the train station in Spanish?"
+        ],
+        "languages": [
+          "en"
+        ],
+        "n_turns": 1,
+        "false_split": false,
+        "visible_split": false,
+        "term_acc_strict": 1.0,
+        "term_acc_lenient": 1.0,
+        "eot_ms": 2559.5955360040534,
+        "wer": 0.0,
+        "model": "assemblyai-stt-3-7-realtime-agent",
+        "error": null
+      },
+      {
+        "id": "q-de-01",
+        "category": "ask_en",
+        "lang": "de",
+        "reference": "How do you say I would like a coffee please in German?",
+        "hypothesis": "How do you say, I would like a coffee, please, in German?",
+        "turns": [
+          "How do you say, I would like a coffee, please, in German?"
+        ],
+        "languages": [
+          "en"
+        ],
+        "n_turns": 1,
+        "false_split": false,
+        "visible_split": false,
+        "term_acc_strict": 1.0,
+        "term_acc_lenient": 1.0,
+        "eot_ms": 2632.831126000383,
+        "wer": 0.0,
+        "model": "assemblyai-stt-3-7-realtime-agent",
+        "error": null
+      },
+      {
+        "id": "q-fr-01",
+        "category": "ask_en",
+        "lang": "fr",
+        "reference": "What's the French word for butterfly?",
+        "hypothesis": "What's the French word for butterfly?",
+        "turns": [
+          "What's the French word for butterfly?"
+        ],
+        "languages": [
+          "en"
+        ],
+        "n_turns": 1,
+        "false_split": false,
+        "visible_split": false,
+        "term_acc_strict": 1.0,
+        "term_acc_lenient": 1.0,
+        "eot_ms": 355.6052239982819,
+        "wer": 0.0,
+        "model": "assemblyai-stt-3-7-realtime-agent",
+        "error": null
+      },
+      {
+        "id": "cs-es-01",
+        "category": "code_switch",
+        "lang": "es",
+        "reference": "What does mariposa mean in English?",
+        "hypothesis": "What does mariposa mean? In English.",
+        "turns": [
+          "What does mariposa mean?",
+          "In English."
+        ],
+        "languages": [
+          "en",
+          "en"
+        ],
+        "n_turns": 2,
+        "false_split": true,
+        "visible_split": false,
+        "term_acc_strict": 1.0,
+        "term_acc_lenient": 1.0,
+        "eot_ms": 408.51723400191986,
+        "wer": 0.0,
+        "model": "assemblyai-stt-3-7-realtime-agent",
+        "error": null
+      },
+      {
+        "id": "cs-de-01",
+        "category": "code_switch",
+        "lang": "de",
+        "reference": "Is it der Schmetterling or die Schmetterling?",
+        "hypothesis": "Is it der Schmetterling or die Schmetterling?",
+        "turns": [
+          "Is it der Schmetterling or die Schmetterling?"
+        ],
+        "languages": [
+          "de"
+        ],
+        "n_turns": 1,
+        "false_split": false,
+        "visible_split": false,
+        "term_acc_strict": 1.0,
+        "term_acc_lenient": 1.0,
+        "eot_ms": 2655.06226800062,
+        "wer": 0.0,
+        "model": "assemblyai-stt-3-7-realtime-agent",
+        "error": null
+      },
+      {
+        "id": "cs-fr-01",
+        "category": "code_switch",
+        "lang": "fr",
+        "reference": "When do I use je voudrais instead of je veux?",
+        "hypothesis": "When do I use je voudrais instead of je veux?",
+        "turns": [
+          "When do I use je voudrais instead of je veux?"
+        ],
+        "languages": [
+          "fr"
+        ],
+        "n_turns": 1,
+        "false_split": false,
+        "visible_split": false,
+        "term_acc_strict": 1.0,
+        "term_acc_lenient": 1.0,
+        "eot_ms": 341.15286599990213,
+        "wer": 0.0,
+        "model": "assemblyai-stt-3-7-realtime-agent",
+        "error": null
+      },
+      {
+        "id": "cs-it-01",
+        "category": "code_switch",
+        "lang": "it",
+        "reference": "Does buongiorno work in the evening or should I say buonasera?",
+        "hypothesis": "Does buongiorno work in the evening, or should I say buonasera?",
+        "turns": [
+          "Does buongiorno work in the evening, or should I say buonasera?"
+        ],
+        "languages": [
+          "en"
+        ],
+        "n_turns": 1,
+        "false_split": false,
+        "visible_split": false,
+        "term_acc_strict": 1.0,
+        "term_acc_lenient": 1.0,
+        "eot_ms": 2644.5821540000907,
+        "wer": 0.0,
+        "model": "assemblyai-stt-3-7-realtime-agent",
+        "error": null
+      },
+      {
+        "id": "cs-pt-01",
+        "category": "code_switch",
+        "lang": "pt",
+        "reference": "What's the difference between obrigado and obrigada?",
+        "hypothesis": "What's the difference between obrigado and obrigada?",
+        "turns": [
+          "What's the difference between obrigado and obrigada?"
+        ],
+        "languages": [
+          "en"
+        ],
+        "n_turns": 1,
+        "false_split": false,
+        "visible_split": false,
+        "term_acc_strict": 1.0,
+        "term_acc_lenient": 1.0,
+        "eot_ms": 372.8556909991312,
+        "wer": 0.0,
+        "model": "assemblyai-stt-3-7-realtime-agent",
+        "error": null
+      },
+      {
+        "id": "rep-es-01",
+        "category": "repeat_back",
+        "lang": "es",
+        "reference": "¿Dónde está la estación de tren?",
+        "hypothesis": "¿Dónde está la estación de tren?",
+        "turns": [
+          "¿Dónde está la estación de tren?"
+        ],
+        "languages": [
+          "es"
+        ],
+        "n_turns": 1,
+        "false_split": false,
+        "visible_split": false,
+        "term_acc_strict": 1.0,
+        "term_acc_lenient": 1.0,
+        "eot_ms": 381.0624569996435,
+        "wer": 0.0,
+        "model": "assemblyai-stt-3-7-realtime-agent",
+        "error": null
+      },
+      {
+        "id": "rep-de-01",
+        "category": "repeat_back",
+        "lang": "de",
+        "reference": "Ich hätte gern einen Kaffee, bitte.",
+        "hypothesis": "Ich hätte gerne einen Kaffee, bitte.",
+        "turns": [
+          "Ich hätte gerne einen Kaffee, bitte."
+        ],
+        "languages": [
+          "de"
+        ],
+        "n_turns": 1,
+        "false_split": false,
+        "visible_split": false,
+        "term_acc_strict": 1.0,
+        "term_acc_lenient": 1.0,
+        "eot_ms": 432.17432299934444,
+        "wer": 0.16666666666666666,
+        "model": "assemblyai-stt-3-7-realtime-agent",
+        "error": null
+      },
+      {
+        "id": "rep-fr-01",
+        "category": "repeat_back",
+        "lang": "fr",
+        "reference": "Je voudrais un croissant, s'il vous plaît.",
+        "hypothesis": "Je voudrais un croissant, s'il vous plaît.",
+        "turns": [
+          "Je voudrais un croissant, s'il vous plaît."
+        ],
+        "languages": [
+          "fr"
+        ],
+        "n_turns": 1,
+        "false_split": false,
+        "visible_split": false,
+        "term_acc_strict": 1.0,
+        "term_acc_lenient": 1.0,
+        "eot_ms": 388.48185000097146,
+        "wer": 0.0,
+        "model": "assemblyai-stt-3-7-realtime-agent",
+        "error": null
+      },
+      {
+        "id": "pause-es-01",
+        "category": "thinking_pause",
+        "lang": "es",
+        "reference": "How do I say I'm allergic to peanuts in Spanish?",
+        "hypothesis": "How do I say... I'm allergic to peanuts in Spanish?",
+        "turns": [
+          "How do I say...",
+          "I'm allergic to peanuts in Spanish?"
+        ],
+        "languages": [
+          "en",
+          "en"
+        ],
+        "n_turns": 2,
+        "false_split": true,
+        "visible_split": true,
+        "term_acc_strict": 1.0,
+        "term_acc_lenient": 1.0,
+        "eot_ms": 2592.9605119963526,
+        "wer": 0.0,
+        "model": "assemblyai-stt-3-7-realtime-agent",
+        "error": null
+      },
+      {
+        "id": "pause-de-01",
+        "category": "thinking_pause",
+        "lang": "de",
+        "reference": "What's the German word for umbrella?",
+        "hypothesis": "What's the German word for...? Umbrella?",
+        "turns": [
+          "What's the German word for...?",
+          "Umbrella?"
+        ],
+        "languages": [
+          "en",
+          "en"
+        ],
+        "n_turns": 2,
+        "false_split": true,
+        "visible_split": true,
+        "term_acc_strict": 1.0,
+        "term_acc_lenient": 1.0,
+        "eot_ms": 323.73315099903266,
+        "wer": 0.0,
+        "model": "assemblyai-stt-3-7-realtime-agent",
+        "error": null
+      },
+      {
+        "id": "pause-fr-01",
+        "category": "thinking_pause",
+        "lang": "fr",
+        "reference": "Is it le or la for the word voiture?",
+        "hypothesis": "Is it lee or law? For the word voiture?",
+        "turns": [
+          "Is it lee or law?",
+          "For the word voiture?"
+        ],
+        "languages": [
+          "en",
+          "fr"
+        ],
+        "n_turns": 2,
+        "false_split": true,
+        "visible_split": false,
+        "term_acc_strict": 1.0,
+        "term_acc_lenient": 1.0,
+        "eot_ms": 385.88353600061964,
+        "wer": 0.2222222222222222,
+        "model": "assemblyai-stt-3-7-realtime-agent",
+        "error": null
+      },
+      {
+        "id": "pause-it-01",
+        "category": "thinking_pause",
+        "lang": "it",
+        "reference": "Can you tell me how to say um I'm lost in Italian?",
+        "hypothesis": "Can you tell me how to say um? I'm lost in Italian.",
+        "turns": [
+          "Can you tell me how to say um?",
+          "I'm lost in Italian."
+        ],
+        "languages": [
+          "en",
+          "en"
+        ],
+        "n_turns": 2,
+        "false_split": true,
+        "visible_split": true,
+        "term_acc_strict": 1.0,
+        "term_acc_lenient": 1.0,
+        "eot_ms": 2514.166047996696,
+        "wer": 0.0,
+        "model": "assemblyai-stt-3-7-realtime-agent",
+        "error": null
+      },
+      {
+        "id": "pause-es-02",
+        "category": "thinking_pause",
+        "lang": "es",
+        "reference": "How do you say my suitcase is lost in Spanish?",
+        "hypothesis": "How do you say... My suitcase is lost in Spanish.",
+        "turns": [
+          "How do you say...",
+          "My suitcase is lost in Spanish."
+        ],
+        "languages": [
+          "en",
+          "en"
+        ],
+        "n_turns": 2,
+        "false_split": true,
+        "visible_split": true,
+        "term_acc_strict": 1.0,
+        "term_acc_lenient": 1.0,
+        "eot_ms": 2545.997739998711,
+        "wer": 0.0,
+        "model": "assemblyai-stt-3-7-realtime-agent",
+        "error": null
+      },
+      {
+        "id": "pause-de-02",
+        "category": "thinking_pause",
+        "lang": "de",
+        "reference": "What's the German word for, um, receipt?",
+        "hypothesis": "What's the German word for, um, Receipt.",
+        "turns": [
+          "What's the German word for, um,",
+          "Receipt."
+        ],
+        "languages": [
+          "en",
+          "en"
+        ],
+        "n_turns": 2,
+        "false_split": true,
+        "visible_split": true,
+        "term_acc_strict": 1.0,
+        "term_acc_lenient": 1.0,
+        "eot_ms": 319.6645759999228,
+        "wer": 0.0,
+        "model": "assemblyai-stt-3-7-realtime-agent",
+        "error": null
+      }
+    ]
+  }
+}
